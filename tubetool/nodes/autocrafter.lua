@@ -27,6 +27,7 @@ function definition:copy(node, pos, player)
 		description = meta:get_string("infotext"),
 		recipe = recipe,
 		enabled = meta:get_int("enabled"),
+		keep_items = meta:get_int("keep_items"),
 	}
 end
 
@@ -52,6 +53,9 @@ function definition:paste(node, pos, player, data)
 	-- attempt to update autocrafter internal data, no API available
 	-- on/off goes backwards and tells current state that will be toggled: on to turn off, off to turn on
 	local nodedef = minetest.registered_nodes[node.name]
+	if data.keep_items then
+		meta:set_int("keep_items", data.keep_items)
+	end
 	if trigger_stack then
 		nodedef.allow_metadata_inventory_put(pos, "recipe", trigger_index, trigger_stack, player)
 	else
