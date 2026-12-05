@@ -2,6 +2,8 @@
 -- Register injectors for tubetool
 --
 
+local S = minetest.get_translator("tubetool")
+
 local definition = {
 	name = 'filter',
 	nodes = {

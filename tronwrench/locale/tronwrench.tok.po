@@ -1,0 +1,27 @@
+# Placeholder Lorem Ipsum for Testing Purposes
+# Note: This uses Toki Pona's language code (tok) because Luanti currently does
+#       not let us create and use entirely new ones, and it's unlikely to be needed.
+# Copyright (C) 2026
+# This file is distributed under the same license as the PACKAGE package.
+# Abigail Read <AbbyRead>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:57-0800\n"
+"PO-Revision-Date: 2026-11-30 21:17-0800\n"
+"Last-Translator: Abigail Read <AbbyRead>\n"
+"Language-Team: Language tok\n"
+"Language: tok\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: init.lua:17 init.lua:18
+msgid "Tron Wrench"
+msgstr "Odit Tempor"
+
+#: nodes/digtron_builder.lua:32 nodes/digtron_controller.lua:32
+msgid "Cannot get inventory, your digtron might be broken"
+msgstr "Minima eos occaecati, sint numquam totam ut aliqua"

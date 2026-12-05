@@ -1,0 +1,123 @@
+# Placeholder Lorem Ipsum for Testing Purposes
+# Note: This uses Toki Pona's language code (tok) because Luanti currently does
+#       not let us create and use entirely new ones, and it's unlikely to be needed.
+# Copyright (C) 2026
+# This file is distributed under the same license as the PACKAGE package.
+# Abigail Read <AbbyRead>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:57-0800\n"
+"PO-Revision-Date: 2026-11-30 21:17-0800\n"
+"Last-Translator: Abigail Read <AbbyRead>\n"
+"Language-Team: Language tok\n"
+"Language: tok\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: api.lua:35
+msgid "Privileged tools removed from inventory: @1"
+msgstr "Laboriosam magni numquam odit provident: @1"
+
+#: api.lua:45
+msgid "Weird surprise MetaTool, let's roll the dice..."
+msgstr "Iusto incidunt Corrupti, eos'a quae sit nisi..."
+
+#: api.lua:180
+msgid "@1 cannot inspect @2"
+msgstr "@1 minima aliquip @2"
+
+#: api.lua:193
+msgid "Data from @1"
+msgstr "Sint nisi @1"
+
+#: api.lua:196
+msgid "@1 copied data for group @2"
+msgstr "@1 magnam illo quo fugit @2"
+
+#: api.lua:200
+msgid "@1 copying data for group @2 failed"
+msgstr "@1 aliquid esse rem totam @2 dolore"
+
+#: api.lua:204
+msgid "@1 cannot read from @2"
+msgstr "@1 cillum quam eius @2"
+
+#: api.lua:224
+msgid "no data stored in this wand, sneak+use or special+use to record data."
+msgstr "ex eius labore id anim ipsa, ipsum+sit ad numquam+non in dolore odio."
+
+#: api.lua:240
+msgid "metatool wand contains data for @1, cannot apply for @2"
+msgstr "nesciunt quam incidunt duis non @1, beatae atque eos @2"
+
+#: api.lua:245
+msgid "@1 cannot write to @2"
+msgstr "@1 tempor eaque ea @2"
+
+#: api.lua:265
+msgid "You are not allowed to use this tool."
+msgstr "Eum sed qui quaerat ex quo quia unde."
+
+#: api.lua:415
+msgid "@1 could not get valid position"
+msgstr "@1 nulla rem qui autem deserunt"
+
+#: api.lua:428
+msgid "@1 cannot be used on @2"
+msgstr "@1 tempor in odio ea @2"
+
+#: command.lua:25
+msgid "Invalid command parameters: @1"
+msgstr "Numquam officia voluptatum: @1"
+
+#: command.lua:37 command.lua:49
+msgid "Tool not available: @1"
+msgstr "Odit qui consequat: @1"
+
+#: command.lua:43
+msgid "Tool count must be between @1 and @2"
+msgstr "Quos vitae duis id aliquid @1 vel @2"
+
+#: command.lua:56
+msgid "@1 @2 added to inventory"
+msgstr "@1 @2 dicta et excepteur"
+
+#: command.lua:59
+msgid "Not enough inventory space for @1"
+msgstr "Qui fugiat excepteur porro quo @1"
+
+#: command.lua:72
+msgid "Available tools: @1"
+msgstr "Excepteur error: @1"
+
+#: command.lua:81
+msgid "Add tool to your inventory"
+msgstr "Quo duis ut quis provident"
+
+#: formspec.lua:215
+msgid "Bug: Form name mismatch: @1"
+msgstr "Eum: Quas sunt mollitia: @1"
+
+#: formspec.lua:224
+msgid "Bug: Invalid security token for form @1"
+msgstr "Sit: Ducimus deserunt totam sit enim @1"
+
+#: formspec.lua:280
+msgid "Bug: Attempt to open invalid form @1"
+msgstr "Aut: Dolores ut vero eiusmod nisi @1"
+
+#: formspec.lua:294
+msgid "Bug: Metatool form does not exist @1"
+msgstr "Eos: Adipisci esse modi sit minim @1"
+
+#: util.lua:21
+msgid "@1 at @2"
+msgstr "@1 ad @2"
+
+#: util.lua:75
+msgid "Cannot store @1 bytes, max storage for @2 is @3 bytes"
+msgstr "Beatae neque @1 porro, rem tempora eos @2 ex @3 minim"

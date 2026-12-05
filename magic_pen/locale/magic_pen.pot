@@ -1,0 +1,48 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:57-0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: init.lua:18 init.lua:19
+msgid "Magic Pen"
+msgstr ""
+
+#: nodes/basic_signs.lua:60 nodes/book.lua:37 nodes/digistuff_panel.lua:22
+#: nodes/digistuff_touchscreen.lua:38 nodes/digiterms.lua:35
+#: nodes/digtron.lua:61 nodes/display_modpack.lua:61 nodes/lcd.lua:22
+#: nodes/luacontroller.lua:80 nodes/travelnet.lua:74
+msgid "@1 at @2"
+msgstr ""
+
+#: nodes/geocache.lua:28
+msgid "Geocache at @1,@2,@3"
+msgstr ""
+
+#: nodes/geocache.lua:32
+msgid "Geocache near @1,@2,@3"
+msgstr ""
+
+#: nodes/luacontroller.lua:79
+msgid "@1: @2"
+msgstr ""
+
+#: nodes/microcontroller.lua:45
+msgid "Microcontroller at @1"
+msgstr ""
+
+#: nodes/textline.lua:17
+msgid "Textline at @1"
+msgstr ""

@@ -2,6 +2,8 @@
 -- Register missions for sharetool
 --
 
+local S = minetest.get_translator("sharetool")
+
 -- get namespace defined at sharetool init.lua
 local ns = metatool.ns('sharetool')
 
@@ -40,7 +42,7 @@ function definition:copy(node, pos, player)
 
 	-- return new description for tool
 	return {
-		description = string.format("Claimed ownership of %s at %s", node.name, minetest.pos_to_string(pos))
+		description = S("Claimed ownership of @1 at @2", node.name, minetest.pos_to_string(pos))
 	}
 end
 

@@ -2,6 +2,8 @@
 -- Register Digistuff Touchscreen for Magic pen
 --
 
+local S = minetest.get_translator("magic_pen")
+
 local function add_field(t, f)
 	if type(f) ~= "table" then
 		table.insert(t, tostring(f))
@@ -33,7 +35,7 @@ function definition:copy(node, pos, player)
 	end
 	local nicename = minetest.registered_nodes[node.name].description or node.name
 	return {
-		description = ("%s at %s"):format(nicename, minetest.pos_to_string(pos)),
+		description = S("@1 at @2", nicename, minetest.pos_to_string(pos)),
 		content = table.concat(content, "\n"),
 		source = meta:get("owner"),
 	}

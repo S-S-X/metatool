@@ -2,6 +2,9 @@
 -- tubetool:wand is in game tool that allows cloning pipeworks node data
 --
 
+local S = minetest.get_translator("luatool")
+local E = minetest.formspec_escape
+
 local recipe = {
 	{ '', '', 'default:mese_crystal' },
 	{ '', 'mesecons_luacontroller:luacontroller0000', '' },
@@ -10,8 +13,8 @@ local recipe = {
 
 --luacheck: ignore unused argument player node
 local tool = metatool:register_tool('luatool', {
-	description = 'LuaTool',
-	name = 'LuaTool',
+	description = S('Lua Tool'),
+	name = S('Lua Tool'),
 	texture = 'luatool_wand.png',
 	recipe = recipe,
 	settings = {
@@ -45,17 +48,17 @@ metatool.form.register_form('luatool:mem_inspector', {
 		local fmt_mem = dump(raw_mem)
 		local form = metatool.form.Form({ width = 10, height = 12 })
 		form:raw("label[0.1,0.5;" ..
-			"Memory contents for " .. minetest.formspec_escape(data.name) .. "]" ..
-			"button_exit[0,11;5,1;save;Save for programming]" ..
-			"button_exit[5,11;5,1;exit;Exit]" ..
-			"textarea[0,1;10,10;mem;;" .. minetest.formspec_escape(fmt_mem) .. "]")
+			E(S("Memory contents for @1", data.name)) .. "]" ..
+			"button_exit[0,11;5,1;save;" .. E(S("Save for programming")) .. "]" ..
+			"button_exit[5,11;5,1;exit;" .. E(S("Exit")) .. "]" ..
+			"textarea[0,1;10,10;mem;;" .. E(fmt_mem) .. "]")
 		return form
 	end,
 	on_receive = function(player, fields, data)
 		if fields.save and fields.quit then
 			local itemstack = data.itemstack
 			if not itemstack then
-				minetest.chat_send_player(player:get_player_name(), 'Could not save device memory contents.')
+				minetest.chat_send_player(player:get_player_name(), S('Could not save device memory contents.'))
 				return
 			end
 			local inv, index, stack = find_luatool_stack(player, itemstack)
@@ -64,9 +67,9 @@ metatool.form.register_form('luatool:mem_inspector', {
 				local description = nil
 				if not tooldata.data.mem_stored then
 					if tooldata.data.code then
-						description = stack:get_meta():get_string('description') .. " with memory"
+						description = S("@1 with memory", stack:get_meta():get_string('description'))
 					else
-						description = "CPU memory contents"
+						description = S("CPU memory contents")
 					end
 				end
 				tooldata.data.mem = data.mem
@@ -75,10 +78,10 @@ metatool.form.register_form('luatool:mem_inspector', {
 				inv:set_stack('main', index, stack)
 				minetest.chat_send_player(
 					player:get_player_name(),
-					'Device memory contents stored in tool memory.'
+					S('Device memory contents stored in tool memory.')
 				)
 			else
-				minetest.chat_send_player(player:get_player_name(), 'Could not save device memory contents.')
+				minetest.chat_send_player(player:get_player_name(), S('Could not save device memory contents.'))
 			end
 		end
 	end
@@ -89,7 +92,7 @@ tool:ns({
 		metatool.form.show(player, 'luatool:mem_inspector', {
 			group = group, -- tool storage group for stack manipulation
 			itemstack = itemstack, -- tool itemstack
-			name = "CPU at " .. minetest.pos_to_string(pos),
+			name = S("CPU at @1", minetest.pos_to_string(pos)),
 			mem = mem,
 			raw = raw,
 		})

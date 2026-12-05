@@ -3,6 +3,8 @@
 -- https://gitlab.com/VanessaE/basic_signs
 --
 
+local S = minetest.get_translator("magic_pen")
+
 local nodes = {}
 
 for nodename,_ in pairs(minetest.registered_nodes) do
@@ -55,7 +57,7 @@ function definition:copy(node, pos, player)
 	local content = meta:get("text")
 	local nicename = minetest.registered_nodes[node.name].description or node.name
 	return {
-		description = ("%s at %s"):format(nicename, minetest.pos_to_string(pos)),
+		description = S("@1 at @2", nicename, minetest.pos_to_string(pos)),
 		content = content,
 		title = get_content_title(content),
 		source = meta:get("owner"),

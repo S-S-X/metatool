@@ -2,6 +2,8 @@
 -- Register vacuum tube for tubetool
 --
 
+local S = minetest.get_translator("tubetool")
+
 local nodenameprefix = "pipeworks:mese_sand_tube_"
 
 -- sand tubes, 8 nodes

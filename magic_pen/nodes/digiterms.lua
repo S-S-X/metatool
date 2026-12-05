@@ -3,6 +3,8 @@
 -- https://github.com/pyrollo/digiterms
 --
 
+local S = minetest.get_translator("magic_pen")
+
 local nodes = {}
 
 for nodename, nodedef in pairs(minetest.registered_nodes) do
@@ -30,7 +32,7 @@ function definition:copy(node, pos, player)
 	local title = get_content_title(content)
 	local nicename = minetest.registered_nodes[node.name].description or node.name
 	return {
-		description = ("%s at %s"):format(nicename, minetest.pos_to_string(pos)),
+		description = S("@1 at @2", nicename, minetest.pos_to_string(pos)),
 		content = content,
 		title = title,
 		source = meta:get("owner"),

@@ -2,6 +2,7 @@
 -- tubetool:wand is in game tool that allows cloning pipeworks node data
 --
 
+local S = minetest.get_translator("tubetool")
 local modpath = minetest.get_modpath('tubetool')
 
 local recipe = {
@@ -11,8 +12,8 @@ local recipe = {
 }
 
 local tool = metatool:register_tool('tubetool', {
-	description = 'TubeTool',
-	name = 'TubeTool',
+	description = S('Tube Tool'),
+	name = S('Tube Tool'),
 	texture = 'tubetool_wand.png',
 	recipe = recipe,
 })
@@ -35,7 +36,7 @@ tool:ns({
 		if not pipeworks or not pipeworks.tptube or not pipeworks.tptube.get_db then
 			minetest.chat_send_player(
 				player:get_player_name(),
-				'Installed pipeworks version does not have required tptube.get_db function.'
+				S('Installed pipeworks version does not have required tptube.get_db function.')
 			)
 			return false
 		end

@@ -2,6 +2,8 @@
 -- Register fallback node handler (wildcard node) for magic pen
 --
 
+local S = minetest.get_translator("magic_pen")
+
 local definition = {
 	name = '*',
 	nodes = '*',

@@ -1,0 +1,284 @@
+# Placeholder Lorem Ipsum for Testing Purposes
+# Note: This uses Toki Pona's language code (tok) because Luanti currently does
+#       not let us create and use entirely new ones, and it's unlikely to be needed.
+# Copyright (C) 2026
+# This file is distributed under the same license as the PACKAGE package.
+# Abigail Read <AbbyRead>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:57-0800\n"
+"PO-Revision-Date: 2026-11-30 21:17-0800\n"
+"Last-Translator: Abigail Read <AbbyRead>\n"
+"Language-Team: Language tok\n"
+"Language: tok\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: init.lua:18 init.lua:19
+msgid "Share Tool"
+msgstr "Dicta Quia"
+
+#: init.lua:35
+msgid "Node @1 ownership changed to @2"
+msgstr "Quos @1 molestias aperiam ex @2"
+
+#: init.lua:36
+msgid "Failed @1 ownership change to @2"
+msgstr "Veniam @1 molestiae tempor ad @2"
+
+#: init.lua:71
+msgid "Player @1 not found."
+msgstr "Aliqua @1 non omnis."
+
+#: init.lua:77
+msgid "Invalid area id."
+msgstr "Eiusmod nemo do."
+
+#: init.lua:78
+msgid "Area @1 not found from database."
+msgstr "Sunt @1 qui dicta nemo proident."
+
+#: init.lua:117
+msgid "Too many travelnets attached to network @1 owned by @2."
+msgstr "Rem quae blanditiis proident at ullamco @1 ullam do @2."
+
+#: init.lua:125
+msgid "Travelnet network @1 owned by @2 already has station @3 at @4."
+msgstr "Molestias commodo @1 velit id @2 dolorem sed numquam @3 ab @4."
+
+#: nodes/any.lua:115
+msgid "Transfer node/area ownership @1,@2,@3 radius @4"
+msgstr "Adipisci amet/sunt inventore @1,@2,@3 labore @4"
+
+#: nodes/any.lua:118
+msgid "New owner: @1"
+msgstr "Sit irure: @1"
+
+#: nodes/any.lua:121
+msgid "Radius: (max @1)@2"
+msgstr "Magnam: (sed @1)@2"
+
+#: nodes/any.lua:124
+msgid "Node owners:"
+msgstr "Ipsa tempor:"
+
+#: nodes/any.lua:126
+msgid "node"
+msgstr "quae"
+
+#: nodes/any.lua:126 nodes/travelnet.lua:188
+msgid "pos"
+msgstr "non"
+
+#: nodes/any.lua:126 nodes/any.lua:131 nodes/travelnet.lua:188
+msgid "owner"
+msgstr "ipsum"
+
+#: nodes/any.lua:129
+msgid "Protection areas:"
+msgstr "Voluptatem dicta:"
+
+#: nodes/any.lua:131
+msgid "id"
+msgstr "eu"
+
+#: nodes/any.lua:131
+msgid "name"
+msgstr "modi"
+
+#: nodes/any.lua:134 nodes/pipeworks.lua:132 nodes/travelnet.lua:244
+msgid "Transfer"
+msgstr "Deserunt"
+
+#: nodes/any.lua:137
+msgid "Reload"
+msgstr "Tempor"
+
+#: nodes/any.lua:140 nodes/pipeworks.lua:135
+msgid "Close"
+msgstr "Omnis"
+
+#: nodes/any.lua:154
+msgid "Player not found!"
+msgstr "Mollit non culpa!"
+
+#: nodes/any.lua:156
+msgid "Invalid or too large radius, transfer failed"
+msgstr "Laborum eu quo eaque fugiat, voluptas minima"
+
+#: nodes/any.lua:158
+msgid "Area is protected, transfer failed"
+msgstr "Esse et excepteur, quisquam aliqua"
+
+#: nodes/any.lua:171
+msgid "Ownership transfer completed, area is now owned by @1"
+msgstr "Inventore voluptas cupidatat, iure in est velit ab @1"
+
+#: nodes/book.lua:64 nodes/digiline_global_memory.lua:39 nodes/mapserver.lua:53
+#: nodes/missions.lua:45 nodes/travelnet.lua:314 nodes/travelnet.lua:330
+msgid "Claimed ownership of @1 at @2"
+msgstr "Ullamco consequat ad @1 ex @2"
+
+#: nodes/pipeworks.lua:104
+msgid "@1 is already owner of @2"
+msgstr "@1 id laboris natus ab @2"
+
+#: nodes/pipeworks.lua:123
+msgid "New channel: @1"
+msgstr "Vel numquam: @1"
+
+#: nodes/pipeworks.lua:126
+msgid "Receive: (truthy value)"
+msgstr "Ducimus: (tempor magni)"
+
+#: nodes/pipeworks.lua:129
+msgid "Update"
+msgstr "Fugiat"
+
+#: nodes/pipeworks.lua:163
+msgid "public, shared or yourself allowed"
+msgstr "cillum, aliqua ad incidunt laboris"
+
+#: nodes/travelnet.lua:74
+msgid "Meta owner: @1"
+msgstr "Quam illum: @1"
+
+#: nodes/travelnet.lua:77
+msgid "Meta owner account not found"
+msgstr "Quam irure laboris eum error"
+
+#: nodes/travelnet.lua:80
+msgid "Meta network: @1"
+msgstr "Nisi ullamco: @1"
+
+#: nodes/travelnet.lua:83
+msgid "Meta station: @1"
+msgstr "Sunt aliquip: @1"
+
+#: nodes/travelnet.lua:87
+msgid "Wrong node: @1"
+msgstr "Totam sint: @1"
+
+#: nodes/travelnet.lua:89
+msgid "Could not load node for position"
+msgstr "Animi quo nisi ipsa aut corrupti"
+
+#: nodes/travelnet.lua:97
+msgid "Invalid data type: @1"
+msgstr "Ducimus ipsa enim: @1"
+
+#: nodes/travelnet.lua:102
+msgid "Invalid timestamp type: @1"
+msgstr "Commodo veritatis nemo: @1"
+
+#: nodes/travelnet.lua:105
+msgid "Invalid pos type: @1"
+msgstr "Aliquip eos unde: @1"
+
+#: nodes/travelnet.lua:108
+msgid "Invalid pos axis type @1,@2,@3"
+msgstr "Ullamco quo quae iure @1,@2,@3"
+
+#: nodes/travelnet.lua:123
+msgid "Duplicate station: @1"
+msgstr "Voluptate aperiam: @1"
+
+#: nodes/travelnet.lua:151
+msgid "Owner account not found"
+msgstr "Eaque ducimus aut sequi"
+
+#: nodes/travelnet.lua:155
+msgid "Invalid owner meta"
+msgstr "Ducimus dolor nisi"
+
+#: nodes/travelnet.lua:157
+msgid "All networks missing"
+msgstr "Sed deleniti aperiam"
+
+#: nodes/travelnet.lua:159
+msgid "Invalid network meta"
+msgstr "Ullamco dolores aute"
+
+#: nodes/travelnet.lua:161
+msgid "Network not found"
+msgstr "Ratione rem ipsam"
+
+#: nodes/travelnet.lua:182
+msgid "Network validation for @1 owned by @2 failed"
+msgstr "Commodi cupiditate rem @1 ipsam ex @2 dolore"
+
+#: nodes/travelnet.lua:183
+msgid "Network validation for @1 owned by @2 passed"
+msgstr "Officia laboriosam qui @1 error et @2 labore"
+
+#: nodes/travelnet.lua:186
+msgid "Problems found:"
+msgstr "Proident iusto:"
+
+#: nodes/travelnet.lua:188
+msgid "station"
+msgstr "tempora"
+
+#: nodes/travelnet.lua:188
+msgid "net"
+msgstr "non"
+
+#: nodes/travelnet.lua:188
+msgid "problem"
+msgstr "numquam"
+
+#: nodes/travelnet.lua:191
+msgid "Remove invalid"
+msgstr "Dolore eiusmod"
+
+#: nodes/travelnet.lua:194
+msgid "Remove duplicates"
+msgstr "Mollit aspernatur"
+
+#: nodes/travelnet.lua:197 nodes/travelnet.lua:250
+msgid "Cancel"
+msgstr "Minima"
+
+#: nodes/travelnet.lua:210
+msgid "FIXED: invalid node"
+msgstr "IPSAM: numquam aute"
+
+#: nodes/travelnet.lua:221
+msgid "FIXED: duplicate station"
+msgstr "FUGIT: similique aperiam"
+
+#: nodes/travelnet.lua:236
+msgid "Transfer travelnet ownership at @1 owned by @2"
+msgstr "Mollitia explicabo accusamus ad @1 eaque et @2"
+
+#: nodes/travelnet.lua:239
+msgid "Does not mark travelnet as shared"
+msgstr "Sunt rem esse inventore do aliqua"
+
+#: nodes/travelnet.lua:241
+msgid "New owner:"
+msgstr "Aut nulla:"
+
+#: nodes/travelnet.lua:247
+msgid "Validate"
+msgstr "Occaecat"
+
+#: nodes/travelnet.lua:259
+msgid "Player @1 not found, transfer failed"
+msgstr "Magnam @1 sed culpa, occaecat mollit"
+
+#: nodes/travelnet.lua:265
+msgid "Ownership transfer completed, travelnet is now owned by @1"
+msgstr "Veritatis voluptas veritatis, inventore do eos eaque in @1"
+
+#: nodes/travelnet.lua:343
+msgid ""
+"Station data for @1 in network @2 owned by @3 not found, is this travelnet "
+"configured properly?"
+msgstr ""
+"Dolores nemo non @1 ex commodo @2 iusto in @3 eum quasi, at quos provident "
+"voluptatum voluptas?"

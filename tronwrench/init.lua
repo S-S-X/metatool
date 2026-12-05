@@ -2,6 +2,8 @@
 -- metatool:tronwrench is in game tool that allows cloning digtron settings
 --
 
+local S = minetest.get_translator("tronwrench")
+
 local has_duplicator = not not minetest.registered_items['digtron:duplicator']
 local ingredient = has_duplicator and 'digtron:duplicator' or 'default:steelblock'
 
@@ -12,8 +14,8 @@ local recipe = {
 }
 
 local tool = metatool:register_tool('tronwrench', {
-	description = 'Tron wrench',
-	name = 'Tron wrench',
+	description = S('Tron Wrench'),
+	name = S('Tron Wrench'),
 	texture = 'tronwrench.png',
 	recipe = recipe,
 })

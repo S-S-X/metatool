@@ -2,6 +2,8 @@
 -- Register autocrafter for tubetool
 --
 
+local S = minetest.get_translator("tubetool")
+
 local definition = {
 	name = 'autocrafter',
 	nodes = {

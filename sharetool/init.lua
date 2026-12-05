@@ -2,7 +2,7 @@
 -- tubetool:wand is in game tool that allows cloning pipeworks node data
 --
 
-local S = metatool.S
+local S = minetest.get_translator("sharetool")
 local modpath = minetest.get_modpath('sharetool')
 
 local recipe = nil
@@ -15,8 +15,8 @@ local recipe = {
 --]]
 
 local sharetool = {
-	description = 'ShareTool',
-	name = 'ShareTool',
+	description = S('Share Tool'),
+	name = S('Share Tool'),
 	texture = 'sharetool_wand.png',
 	privs = 'ban',
 	recipe = recipe,
@@ -32,8 +32,8 @@ local function send_confirmation_message(player, targetname, nodename, result)
 	minetest.chat_send_player(player:get_player_name(),
 		(type(result) == 'table' and result.description)
 		or (success
-			and S('Node %s ownership changed to %s', nodename, targetname)
-			or S('Failed %s ownership change to %s', nodename, targetname)
+			and S('Node @1 ownership changed to @2', nodename, targetname)
+			or S('Failed @1 ownership change to @2', nodename, targetname)
 		)
 	)
 end
@@ -68,14 +68,14 @@ tool:ns({
 	set_area_owner = function(self, id, owner, player)
 		--luacheck: globals areas
 		if not self.player_exists(owner) then
-			minetest.chat_send_player(player:get_player_name(), S('Player %s not found.', owner))
+			minetest.chat_send_player(player:get_player_name(), S('Player @1 not found.', owner))
 			return false
 		end
 		id = tonumber(id)
 		if id == nil or not areas.areas[id] then
 			minetest.chat_send_player(player:get_player_name(), id == nil
 				and S('Invalid area id.')
-				or S('Area %d not found from database.', id)
+				or S('Area @1 not found from database.', id)
 			)
 			return false
 		end
@@ -114,7 +114,7 @@ tool:ns({
 			new_owner_travelnets[network] = {}
 		end
 		if #new_owner_travelnets[network] >= travelnet.MAX_STATIONS_PER_NETWORK then
-			minetest.chat_send_player(name, S('Too many travelnets attached to network %s owned by %s.', network, owner))
+			minetest.chat_send_player(name, S('Too many travelnets attached to network @1 owned by @2.', network, owner))
 			return false
 		end
 		for stname,stdata in pairs(new_owner_travelnets[network]) do
@@ -122,7 +122,7 @@ tool:ns({
 				if stdata.pos.x ~= pos.x or stdata.pos.y ~= pos.y or stdata.pos.z ~= pos.z then
 					-- Station already exists on network and is at different location
 					minetest.chat_send_player(name, S(
-						'Travelnet network %s owned by %s already has station %s at %s.',
+						'Travelnet network @1 owned by @2 already has station @3 at @4.',
 						network, owner, station, minetest.pos_to_string(stdata.pos)
 					))
 					return false

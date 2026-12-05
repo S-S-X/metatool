@@ -2,6 +2,7 @@
 -- Register technic chests for Container tool
 --
 
+local S = minetest.get_translator("containertool")
 local ns = metatool.ns('containertool')
 
 -- Helper functions
@@ -81,7 +82,7 @@ function definition:copy(node, pos, player)
 	end
 
 	if has_upgrades then
-		data.description = ("%s with upgrades"):format(data.description)
+		data.description = S("@1 with upgrades", data.description)
 	end
 
 	return data

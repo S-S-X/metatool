@@ -2,6 +2,8 @@
 -- Register digistuff ram for luatool
 --
 
+local S = minetest.get_translator("luatool")
+
 local ns = metatool.ns('luatool')
 
 local definition = {
@@ -38,7 +40,7 @@ function definition:copy(node, pos, player)
 		end
 		if next(mem) then
 			return {
-				description = string.format("%s at %s", node.name, minetest.pos_to_string(pos)),
+				description = S("@1 at @2", node.name, minetest.pos_to_string(pos)),
 				mem = mem,
 			}
 		end

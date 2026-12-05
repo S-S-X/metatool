@@ -2,6 +2,7 @@
 -- Register digilines chest for containertool
 --
 
+local S = minetest.get_translator("containertool")
 local ns = metatool.ns('containertool')
 local description = ns.description
 local get_digiline_channel = ns.get_digiline_channel

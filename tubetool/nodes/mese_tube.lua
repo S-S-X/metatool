@@ -2,6 +2,8 @@
 -- Register sorting tube for tubetool
 --
 
+local S = minetest.get_translator("tubetool")
+
 local o2b_lookup = {
 	['0'] = '000',
 	['1'] = '001',
@@ -67,7 +69,7 @@ function definition:copy(node, pos, player)
 
 	-- return data required for replicating this tube settings
 	return {
-		description = string.format("Items: %d States: %s", itemcount, table.concat(enabled, ",")),
+		description = S("Items: @1 States: @2", itemcount, table.concat(enabled, ",")),
 		enabled = enabled,
 		inventory = inv_data,
 	}

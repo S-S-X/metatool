@@ -1,5 +1,6 @@
 
-local S = metatool.S
+local S = minetest.get_translator("metatool")
+local F = string.format
 local formspec_escape = minetest.formspec_escape
 
 local function formspec_content(value, default)
@@ -211,7 +212,7 @@ function metatool.form.on_receive(player, formname, fields)
 		local data = formdata[playername]
 		local name = data and data.name
 		if name ~= formname then
-			minetest.chat_send_player(playername, "Bug: Form name mismatch: " .. formname)
+			minetest.chat_send_player(playername, S("Bug: Form name mismatch: @1", formname))
 			return true
 		end
 		local secure = data and data.nonce == matcher()
@@ -220,7 +221,7 @@ function metatool.form.on_receive(player, formname, fields)
 		if secure then
 			result = metatool.form.handlers[formname].on_receive(player, fields, data.data, secure)
 		elseif not fields.quit then
-			minetest.chat_send_player(playername, "Bug: Invalid security token for form " .. formname)
+			minetest.chat_send_player(playername, S("Bug: Invalid security token for form @1", formname))
 		end
 		if result and not fields.quit then
 			minetest.close_formspec(playername, formname)
@@ -251,15 +252,15 @@ end
 function metatool.form.register_form(formname, formdef)
 	local name = get_formname(formname)
 	if not name then
-		print(S("metatool.form.register_form Registration failed, invalid formname: %s", formname))
+		print(F("metatool.form.register_form Registration failed, invalid formname: %s", formname))
 		return
 	end
 	if type(formdef) ~= "table" then
-		print(S("metatool.form.register_form Registration failed, invalid formdef type: %s", type(formdef)))
+		print(F("metatool.form.register_form Registration failed, invalid formdef type: %s", type(formdef)))
 		return
 	end
 	metatool.form.register_global_handler()
-	print(S("metatool.form.register_form Registering form: %s", name))
+	print(F("metatool.form.register_form Registering form: %s", name))
 	metatool.form.handlers[name] = {
 		on_create = formdef.on_create,
 		on_receive = formdef.on_receive,
@@ -276,7 +277,7 @@ function metatool.form.show(player, formname, data)
 		local form = metatool.form.on_create(player, name, data)
 		local playername = player:get_player_name()
 		if type(form) ~= "table" then
-			minetest.chat_send_player(playername, "Bug: Attempt to open invalid form " .. formname)
+			minetest.chat_send_player(playername, S("Bug: Attempt to open invalid form @1", formname))
 			return
 		end
 		if metatool.form.handlers[name].on_receive then
@@ -290,6 +291,6 @@ function metatool.form.show(player, formname, data)
 		-- Show form to player
 		minetest.show_formspec(playername, name .. "~" .. nonce, form:render())
 	else
-		minetest.chat_send_player(player:get_player_name(), "Bug: Metatool form does not exist " .. formname)
+		minetest.chat_send_player(player:get_player_name(), S("Bug: Metatool form does not exist @1", formname))
 	end
 end

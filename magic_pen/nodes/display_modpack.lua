@@ -3,7 +3,8 @@
 -- https://github.com/pyrollo/display_modpack
 --
 
-local S = signs and signs.intllib or string.format
+local S = minetest.get_translator("magic_pen")
+local signs_translator = signs and signs.intllib or string.format
 
 -- Collected nodes that will be registered for tool
 local nodes = {}
@@ -57,7 +58,7 @@ function definition:copy(node, pos, player)
 	local title = get_title(keys, meta) or get_content_title(content)
 	local nicename = minetest.registered_nodes[node.name].description or node.name
 	return {
-		description = ("%s at %s"):format(nicename, minetest.pos_to_string(pos)),
+		description = S("@1 at @2", nicename, minetest.pos_to_string(pos)),
 		content = content,
 		source = get_author(keys, meta),
 		title = title,
@@ -74,7 +75,7 @@ function definition:paste(node, pos, player, data)
 		set_content(keys, meta, content)
 		set_title(keys, meta, data.title)
 		if data.title then
-			meta:set_string("infotext", "\"".. data.title .."\"\n"..S("(right-click to read more text)"))
+			meta:set_string("infotext", "\"".. data.title .."\"\n"..signs_translator("(right-click to read more text)"))
 		end
 	elseif content then
 		signs_api.set_display_text(pos, content)

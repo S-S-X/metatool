@@ -2,6 +2,8 @@
 -- Register mesecons microcontroller for Magic pen
 --
 
+local S = minetest.get_translator("magic_pen")
+
 local o2b_lookup = {
 	['0'] = '000',
 	['1'] = '001',
@@ -40,7 +42,7 @@ local definition = {
 function definition:copy(node, pos, player)
 	local meta = minetest.get_meta(pos)
 	return {
-		description = string.format("Microcontroller at %s", minetest.pos_to_string(pos)),
+		description = S("Microcontroller at @1", minetest.pos_to_string(pos)),
 		content = meta:get_string("code"),
 	}
 end

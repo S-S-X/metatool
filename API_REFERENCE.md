@@ -4,7 +4,6 @@
 metatool.configuration_file
 metatool.export_default_config
 metatool.modpath
-metatool.S
 metatool.tools
 metatool.privileged_tools
 ```

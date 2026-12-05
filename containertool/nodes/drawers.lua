@@ -2,6 +2,8 @@
 -- Register drawers for Container tool
 --
 
+local S = minetest.get_translator("containertool")
+
 if not minetest.get_modpath('drawers') then
 	return
 end
