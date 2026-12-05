@@ -5,7 +5,7 @@
 
 local nodes = {}
 
-for nodename, nodedef in pairs(minetest.registered_nodes) do
+for nodename, nodedef in pairs(core.registered_nodes) do
 	if nodename:find('^digiterms:') and nodedef.groups and nodedef.groups.display_api then
 		-- Match found, add to registration list
 		table.insert(nodes, nodename)
@@ -22,15 +22,15 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local content = meta:get("display_text")
 	if type(content) == "string" then
 		content = content:gsub("(\r?\n)%s+\r?\n","%1")
 	end
 	local title = get_content_title(content)
-	local nicename = minetest.registered_nodes[node.name].description or node.name
+	local nicename = core.registered_nodes[node.name].description or node.name
 	return {
-		description = ("%s at %s"):format(nicename, minetest.pos_to_string(pos)),
+		description = ("%s at %s"):format(nicename, core.pos_to_string(pos)),
 		content = content,
 		title = title,
 		source = meta:get("owner"),

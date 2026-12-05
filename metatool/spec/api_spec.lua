@@ -237,14 +237,14 @@ describe("Metatool API node registration", function()
 		}
 		function definition:copy(node, pos, player)
 			print("testnode2 copy callback executed")
-			local meta = minetest.get_meta(pos)
+			local meta = core.get_meta(pos)
 			local value = meta:get_string("test")
 			--assert.equals("node2meta", value)
 			return { description = "after copy description", testvalue = value }
 		end
 		function definition:paste(node, pos, player, data)
 			print("testnode2 paste callback executed")
-			local meta = minetest.get_meta(pos)
+			local meta = core.get_meta(pos)
 			meta:set_string("test", data.testvalue)
 		end
 		tool:load_node_definition(definition)
@@ -300,12 +300,12 @@ describe("Metatool API node registration", function()
 		}
 		function definition:copy(node, pos, player)
 			print("testnode3 copy callback executed")
-			local meta = minetest.get_meta(pos)
+			local meta = core.get_meta(pos)
 			return { description = "after copy description", testvalue = meta:get("test") }
 		end
 		function definition:paste(node, pos, player, data)
 			print("testnode3 paste callback executed")
-			local meta = minetest.get_meta(pos)
+			local meta = core.get_meta(pos)
 			meta:set_string("test", data.testvalue)
 		end
 		tool:load_node_definition(definition)
@@ -352,8 +352,8 @@ describe("Tool behavior", function()
 		{{x=123,y=123,z=123}, "testnode1"},
 		{{x=123,y=124,z=123}, "testnode1"},
 	})
-	local worldmeta_node1 = minetest.get_meta({x=123,y=123,z=123})
-	local worldmeta_node2 = minetest.get_meta({x=123,y=124,z=123})
+	local worldmeta_node1 = core.get_meta({x=123,y=123,z=123})
+	local worldmeta_node2 = core.get_meta({x=123,y=124,z=123})
 
 	local player = Player("SX", {server=1,test_testtool2_privs=1,test_priv=1})
 
@@ -389,7 +389,7 @@ describe("Tool behavior", function()
 			assert.equals(true, out_stack == nil or (out_stack == use_stack and count == out_stack:get_count()))
 			local meta = use_stack:get_meta()
 			assert.not_nil(meta)
-			local worldmeta = minetest.get_meta({x=123,y=124,z=123})
+			local worldmeta = core.get_meta({x=123,y=124,z=123})
 			assert.equals("write test", worldmeta:get("test"))
 		end)
 
@@ -413,7 +413,7 @@ describe("Tool behavior", function()
 			assert.equals("on_read_node description", out_stack:get_description("description"))
 			local data = out_stack:get_meta():get("data")
 			assert.is_string(data)
-			data = minetest.deserialize(data)
+			data = core.deserialize(data)
 			assert.is_table(data)
 			assert.is_table(data.data)
 			assert.equals("node2meta", data.data.testvalue)

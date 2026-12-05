@@ -3,13 +3,13 @@
 --
 
 if not pipeworks or not pipeworks.tptube or not pipeworks.tptube.set_tube or not pipeworks.tptube.update_meta then
-	minetest.log("error", "loading teleport tubes for sharetool failed, update your pipeworks mod")
+	core.log("error", "loading teleport tubes for sharetool failed, update your pipeworks mod")
 	return
 end
 
 local S = metatool.S
 local getdesc = metatool.util.description --(pos, node, meta)
-local pipeworks_translator = minetest.get_translator("pipeworks")
+local pipeworks_translator = core.get_translator("pipeworks")
 
 -- get namespace defined at sharetool init.lua
 local ns = metatool.ns('sharetool')
@@ -88,7 +88,7 @@ local function set_channel(pos, meta, channel, receive)
 end
 
 local function transfer_to(newowner, node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local raw_channel = meta:get("channel")
 	if raw_channel then
 		local owner, mode, channel = explode_teleport_tube_channel(raw_channel)
@@ -157,7 +157,7 @@ metatool.form.register_form("sharetool:teleport-tube", {
 
 			if not owner or owner == name or owner == ns.shared_account then
 				-- Change channel ownership and mark as shared node
-				set_channel(data.pos, minetest.get_meta(data.pos), channel, data.receive)
+				set_channel(data.pos, core.get_meta(data.pos), channel, data.receive)
 			else
 				data.msg = "public, shared or yourself allowed"
 			end
@@ -183,7 +183,7 @@ function definition:paste(node, pos, player, data)
 end
 
 function definition:info(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	metatool.form.show(player, "sharetool:teleport-tube", {
 		pos = pos,
 		channel = meta:get_string("channel"),

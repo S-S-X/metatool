@@ -56,7 +56,7 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local owner = meta:get("owner")
 	local include_coords = player:get_player_name() == owner
 	local network = meta:get("station_network")
@@ -67,9 +67,9 @@ function definition:copy(node, pos, player)
 	else
 		table.insert(stations, fmt_station(meta:get("station_name"), {pos=pos}, include_coords))
 	end
-	local nicename = minetest.registered_nodes[node.name].description or node.name
+	local nicename = core.registered_nodes[node.name].description or node.name
 	return {
-		description = ("%s at %s"):format(nicename, minetest.pos_to_string(pos)),
+		description = ("%s at %s"):format(nicename, core.pos_to_string(pos)),
 		content = table.concat(stations, "\n"),
 		title = network,
 		source = owner,

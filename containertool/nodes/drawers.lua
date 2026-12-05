@@ -2,7 +2,7 @@
 -- Register drawers for Container tool
 --
 
-if not minetest.get_modpath('drawers') then
+if not core.get_modpath('drawers') then
 	return
 end
 
@@ -33,7 +33,7 @@ end
 
 -- Collect nodes
 local nodes = {}
-for nodename, nodedef in pairs(minetest.registered_nodes) do
+for nodename, nodedef in pairs(core.registered_nodes) do
 	if is_drawer(nodedef) then
 		table.insert(nodes, nodename)
 	end
@@ -47,7 +47,7 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 
 	local inv = meta:get_inventory()
 	local invlist = inv:get_list("upgrades")
@@ -73,7 +73,7 @@ function definition:paste(node, pos, player, data)
 	end
 
 	-- Handle possible machine upgrades and player inventory
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local require_update = false
 
 	local playerinv = player:get_inventory()

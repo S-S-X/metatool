@@ -31,11 +31,11 @@ local function is_valid_pos(pos)
 end
 
 local function get_node(pos)
-	local node = minetest.get_node_or_nil(pos)
+	local node = core.get_node_or_nil(pos)
 	if not node then
 		local vm = VoxelManip()
 		vm:read_from_map(pos, pos)
-		node = minetest.get_node_or_nil(pos)
+		node = core.get_node_or_nil(pos)
 	end
 	return node
 end
@@ -64,7 +64,7 @@ end
 local function check_station_node(t, owner, network, station, data)
 	if type(data) == "table" and is_valid_pos(data.pos) then
 		local stdata = { pos = data.pos, owner = owner, network = network, station = station }
-		local meta = minetest.get_meta(stdata.pos)
+		local meta = core.get_meta(stdata.pos)
 		local metaowner = meta:get("owner")
 		local metanetwork = meta:get("station_network")
 		local metastation = meta:get("station_name")
@@ -114,7 +114,7 @@ local function find_duplicates(t, stdata)
 	local checked = {}
 	for station, data in pairs(netref) do
 		if type(data) == "table" and is_valid_pos(data.pos) then
-			local id = minetest.hash_node_position(data.pos)
+			local id = core.hash_node_position(data.pos)
 			if checked[id] then
 				add_problem(t,
 					{ pos = data.pos, owner = stdata.owner, network = stdata.network, station = station },
@@ -140,7 +140,7 @@ end
 
 local function find_problems(pos)
 	local results = { problems = {}, problems_data = {} }
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local owner = meta:get("owner")
 	local network = meta:get("station_network")
 	local station = meta:get("station_name")
@@ -252,12 +252,12 @@ metatool.form.register_form("sharetool:transfer-travelnet", {
 		if fields.transfer and fields.owner then
 			local name = player:get_player_name()
 			if not ns.player_exists(fields.owner) then
-				minetest.chat_send_player(name, ("Player %s not found, transfer failed"):format(fields.owner or "?"))
+				core.chat_send_player(name, ("Player %s not found, transfer failed"):format(fields.owner or "?"))
 				return false
 			end
 			-- All checks passed, transfer ownership
 			if ns:set_travelnet_owner(data.pos, player, fields.owner) then
-				minetest.chat_send_player(name,
+				core.chat_send_player(name,
 					("Ownership transfer completed, travelnet is now owned by %s"):format(fields.owner)
 				)
 			end
@@ -303,11 +303,11 @@ function definition:copy(node, pos, player)
 	-- Change ownership to player and mark as shared node
 	local success = ns:set_travelnet_owner(pos, player, player:get_player_name())
 	if success then
-		ns.mark_shared(minetest.get_meta(pos))
+		ns.mark_shared(core.get_meta(pos))
 	end
 	return {
 		success = success,
-		description = string.format("Claimed ownership of %s at %s", node.name, minetest.pos_to_string(pos))
+		description = string.format("Claimed ownership of %s at %s", node.name, core.pos_to_string(pos))
 	}
 end
 
@@ -319,22 +319,22 @@ function definition:paste(node, pos, player, data)
 	-- Change ownership to shared account and mark as shared node
 	local success = ns:set_travelnet_owner(pos, player)
 	if success then
-		ns.mark_shared(minetest.get_meta(pos))
+		ns.mark_shared(core.get_meta(pos))
 	end
 	return {
 		success = success,
-		description = string.format("Claimed ownership of %s at %s", node.name, minetest.pos_to_string(pos))
+		description = string.format("Claimed ownership of %s at %s", node.name, core.pos_to_string(pos))
 	}
 end
 
 function definition:info(node, pos, player, itemstack)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local owner = meta:get("owner")
 	local network = meta:get("station_network")
 	local station = meta:get("station_name")
 	if not owner or not network or not station then
 		-- Either metadata is broken or travelnet is not yet configured
-		minetest.chat_send_player(player:get_player_name(),
+		core.chat_send_player(player:get_player_name(),
 			("Station data for %s in network %s owned by %s not found, is this travelnet configured properly?")
 			:format(station or "?", network or "?", owner or "?")
 		)

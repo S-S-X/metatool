@@ -16,7 +16,7 @@ local needles = {
 }
 
 for _,needle in ipairs(needles) do
-	for nodename,_ in pairs(minetest.registered_nodes) do
+	for nodename,_ in pairs(core.registered_nodes) do
 		if nodename:find(needle) then
 			-- Match found, add to registration list
 			table.insert(nodes, nodename)
@@ -51,13 +51,13 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local keys = metakeys[node.name]
 	local content = get_content(keys, meta)
 	local title = get_title(keys, meta) or get_content_title(content)
-	local nicename = minetest.registered_nodes[node.name].description or node.name
+	local nicename = core.registered_nodes[node.name].description or node.name
 	return {
-		description = ("%s at %s"):format(nicename, minetest.pos_to_string(pos)),
+		description = ("%s at %s"):format(nicename, core.pos_to_string(pos)),
 		content = content,
 		source = get_author(keys, meta),
 		title = title,
@@ -65,7 +65,7 @@ function definition:copy(node, pos, player)
 end
 
 function definition:paste(node, pos, player, data)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local keys = metakeys[node.name]
 	-- Truncate content if needed
 	local content = truncate(data.content, keys[4])

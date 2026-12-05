@@ -2,7 +2,7 @@
 -- metatool:magic_pen is in game tool that allows copying text
 --
 
-local has_feather = not not minetest.registered_items['mobs:chicken_feather']
+local has_feather = not not core.registered_items['mobs:chicken_feather']
 local texture = has_feather and 'magic_pen_feather.png' or 'magic_pen_graphite.png'
 local ingredient = has_feather and 'mobs:chicken_feather' or 'group:stick'
 
@@ -40,7 +40,7 @@ tool:ns({
 })
 
 -- nodes
-local modpath = minetest.get_modpath('magic_pen')
+local modpath = core.get_modpath('magic_pen')
 tool:load_node_definition(dofile(modpath .. '/nodes/any.lua'))
 tool:load_node_definition(dofile(modpath .. '/nodes/lcd.lua'))
 tool:load_node_definition(dofile(modpath .. '/nodes/book.lua'))

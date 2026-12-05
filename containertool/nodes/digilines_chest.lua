@@ -14,7 +14,7 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local channel = get_digiline_channel(meta, node)
 	if channel then
 		return {
@@ -26,7 +26,7 @@ end
 
 function definition:paste(node, pos, player, data)
 	if data.channel and metatool.settings("containertool", "copy_digiline_channel") then
-		local nodedef = minetest.registered_nodes[node.name]
+		local nodedef = core.registered_nodes[node.name]
 		nodedef.on_receive_fields(pos, "", {channel=data.channel}, player)
 	end
 end

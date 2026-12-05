@@ -18,7 +18,7 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local dist = meta:get_int("dist")
 	local description = meta:get_string("infotext")
 	-- return data required for replicating this tube settings
@@ -35,7 +35,7 @@ function definition:paste(node, pos, player, data)
 		key_enter_field = "dist",
 		dist = data.dist,
 	}
-	local nodedef = minetest.registered_nodes[node.name]
+	local nodedef = core.registered_nodes[node.name]
 	nodedef.on_receive_fields(pos, "", fields, player)
 end
 

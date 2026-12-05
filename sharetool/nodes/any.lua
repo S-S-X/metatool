@@ -7,8 +7,8 @@ local RADIUS = 5
 
 local ns = metatool.ns("sharetool")
 
-local get_meta = minetest.get_meta
-local get_node = minetest.get_node
+local get_meta = core.get_meta
+local get_node = core.get_node
 
 local definition = {
 	name = '*',
@@ -52,11 +52,11 @@ local function transfer_nodes(pos1, pos2, owner, player)
 	local newplayer = {
 		get_player_name = function() return owner end
 	}
-	for _,pos in ipairs(minetest.find_nodes_with_meta(pos1, pos2)) do
+	for _,pos in ipairs(core.find_nodes_with_meta(pos1, pos2)) do
 		local meta = get_meta(pos)
 		if meta:get("owner") then
 			local nodename = get_node(pos).name
-			local nodedef = minetest.registered_nodes[nodename]
+			local nodedef = core.registered_nodes[nodename]
 			if nodedef and nodedef.groups and nodedef.groups.technic_chest then
 				pcall(function()nodedef.after_place_node(pos, newplayer)end)
 			elseif travelnet_nodes[nodename] then
@@ -82,7 +82,7 @@ end
 
 local function get_owners(minpos, maxpos)
 	local results = {}
-	for _,pos in ipairs(minetest.find_nodes_with_meta(minpos, maxpos)) do
+	for _,pos in ipairs(core.find_nodes_with_meta(minpos, maxpos)) do
 		local name = get_node(pos).name
 		local owner = get_meta(pos):get("owner")
 		if owner then
@@ -151,9 +151,9 @@ metatool.form.register_form("sharetool:transfer-ownership", {
 			if not ns.player_exists(fields.owner) then
 				data.msg = "Player not found!"
 			elseif not valid_radius then
-				minetest.chat_send_player(name, "Invalid or too large radius, transfer failed")
+				core.chat_send_player(name, "Invalid or too large radius, transfer failed")
 			elseif is_area_protected(data.pos, radius, player) then
-				minetest.chat_send_player(name, "Area is protected, transfer failed")
+				core.chat_send_player(name, "Area is protected, transfer failed")
 			elseif fields.transfer then
 				-- All checks passed, transfer ownership
 				transfer_nodes(minpos, maxpos, fields.owner, player)
@@ -165,7 +165,7 @@ metatool.form.register_form("sharetool:transfer-ownership", {
 					end
 				end
 				-- Confirmation, update form table data
-				minetest.chat_send_player(name,
+				core.chat_send_player(name,
 					("Ownership transfer completed, area is now owned by %s"):format(fields.owner)
 				)
 			end

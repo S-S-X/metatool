@@ -38,14 +38,14 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 
 	-- get and store lua code
 	local code = meta:get_string("code")
 
 	-- return data required for replicating this controller settings
 	return {
-		description = string.format("Microcontroller at %s", minetest.pos_to_string(pos)),
+		description = string.format("Microcontroller at %s", core.pos_to_string(pos)),
 		code = code,
 	}
 end
@@ -55,7 +55,7 @@ function definition:paste(node, pos, player, data)
 	local fields = {
 		code = data.code,
 	}
-	local nodedef = minetest.registered_nodes[node.name]
+	local nodedef = core.registered_nodes[node.name]
 	nodedef.on_receive_fields(pos, "", fields, player)
 end
 

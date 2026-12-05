@@ -41,21 +41,21 @@ end
 -- lua controller / lua tube mem inspection form
 metatool.form.register_form('luatool:mem_inspector', {
 	on_create = function(player, data)
-		local raw_mem = data.raw and data.mem or minetest.deserialize(data.mem)
+		local raw_mem = data.raw and data.mem or core.deserialize(data.mem)
 		local fmt_mem = dump(raw_mem)
 		local form = metatool.form.Form({ width = 10, height = 12 })
 		form:raw("label[0.1,0.5;" ..
-			"Memory contents for " .. minetest.formspec_escape(data.name) .. "]" ..
+			"Memory contents for " .. core.formspec_escape(data.name) .. "]" ..
 			"button_exit[0,11;5,1;save;Save for programming]" ..
 			"button_exit[5,11;5,1;exit;Exit]" ..
-			"textarea[0,1;10,10;mem;;" .. minetest.formspec_escape(fmt_mem) .. "]")
+			"textarea[0,1;10,10;mem;;" .. core.formspec_escape(fmt_mem) .. "]")
 		return form
 	end,
 	on_receive = function(player, fields, data)
 		if fields.save and fields.quit then
 			local itemstack = data.itemstack
 			if not itemstack then
-				minetest.chat_send_player(player:get_player_name(), 'Could not save device memory contents.')
+				core.chat_send_player(player:get_player_name(), 'Could not save device memory contents.')
 				return
 			end
 			local inv, index, stack = find_luatool_stack(player, itemstack)
@@ -73,12 +73,12 @@ metatool.form.register_form('luatool:mem_inspector', {
 				tooldata.data.mem_stored = true
 				metatool.write_data(stack, tooldata, description)
 				inv:set_stack('main', index, stack)
-				minetest.chat_send_player(
+				core.chat_send_player(
 					player:get_player_name(),
 					'Device memory contents stored in tool memory.'
 				)
 			else
-				minetest.chat_send_player(player:get_player_name(), 'Could not save device memory contents.')
+				core.chat_send_player(player:get_player_name(), 'Could not save device memory contents.')
 			end
 		end
 	end
@@ -89,7 +89,7 @@ tool:ns({
 		metatool.form.show(player, 'luatool:mem_inspector', {
 			group = group, -- tool storage group for stack manipulation
 			itemstack = itemstack, -- tool itemstack
-			name = "CPU at " .. minetest.pos_to_string(pos),
+			name = "CPU at " .. core.pos_to_string(pos),
 			mem = mem,
 			raw = raw,
 		})
@@ -97,7 +97,7 @@ tool:ns({
 })
 
 -- nodes
-local modpath = minetest.get_modpath('luatool')
+local modpath = core.get_modpath('luatool')
 tool:load_node_definition(dofile(modpath .. '/nodes/memory.lua'))
 tool:load_node_definition(dofile(modpath .. '/nodes/luatube.lua'))
 tool:load_node_definition(dofile(modpath .. '/nodes/luacontroller.lua'))

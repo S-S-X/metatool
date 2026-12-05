@@ -23,11 +23,11 @@ technic.chests.colors = {
 
 function technic.chests.change_allowed(pos, player, owned, protected)
 	if owned then
-		if minetest.is_player(player) and not default.can_interact_with_node(player, pos) then
+		if core.is_player(player) and not default.can_interact_with_node(player, pos) then
 			return false
 		end
 	elseif protected then
-		if minetest.is_protected(pos, player:get_player_name()) then
+		if core.is_protected(pos, player:get_player_name()) then
 			return false
 		end
 	end

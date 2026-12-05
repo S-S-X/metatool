@@ -10,7 +10,7 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local inv = meta:get_inventory()
 	local stack = inv and inv:get_stack("main", 1)
 	return {
@@ -24,15 +24,15 @@ function definition:copy(node, pos, player)
 end
 
 function definition:paste(node, pos, player, data)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local inv = meta:get_inventory()
 	if inv:get_size("main") ~= 1 then
-		minetest.chat_send_player(player:get_player_name(), "Cannot get inventory, your digtron might be broken")
+		core.chat_send_player(player:get_player_name(), "Cannot get inventory, your digtron might be broken")
 		return
 	end
 	if not data.nodename then
 		inv:set_stack("main", 1, ItemStack(""))
-	elseif data.nodename ~= "air" and minetest.get_item_group(data.nodename, "digtron") == 0 then
+	elseif data.nodename ~= "air" and core.get_item_group(data.nodename, "digtron") == 0 then
 		local nodename = digtron.builder_read_item_substitutions[data.nodename] or data.nodename
 		inv:set_stack("main", 1, ItemStack(nodename .. " 1"))
 	end

@@ -5,6 +5,6 @@ _G.metatool = {}
 _G.metatool.S = string.format
 _G.metatool.configuration_file = fixture_path("metatool.cfg")
 
-minetest.register_node(":testnode1", {})
-minetest.register_node(":testnode2", {})
-minetest.register_node(":testnode3", {})
+core.register_node(":testnode1", {})
+core.register_node(":testnode2", {})
+core.register_node(":testnode3", {})
