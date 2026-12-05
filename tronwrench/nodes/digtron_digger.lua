@@ -2,6 +2,8 @@
 -- Register digtron diggers for tronwrench
 --
 
+local S = minetest.get_translator("tronwrench")
+
 local definition = {
 	name = 'digtron_digger',
 	nodes = {

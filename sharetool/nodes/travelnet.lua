@@ -2,6 +2,8 @@
 -- Register travelnet for sharetool
 --
 
+local S = minetest.get_translator("sharetool")
+
 local definition = {
 	name = 'travelnet',
 	nodes = {
@@ -69,22 +71,22 @@ local function check_station_node(t, owner, network, station, data)
 		local metanetwork = meta:get("station_network")
 		local metastation = meta:get("station_name")
 		if owner ~= metaowner then
-			add_problem(t, stdata, E_METADATA, "Meta owner: " .. tostring(metaowner))
+			add_problem(t, stdata, E_METADATA, S("Meta owner: @1", tostring(metaowner)))
 		end
 		if metaowner and not ns.player_exists(metaowner) then
-			add_problem(t, stdata, E_METADATA, "Meta owner account not found")
+			add_problem(t, stdata, E_METADATA, S("Meta owner account not found"))
 		end
 		if network ~= metanetwork then
-			add_problem(t, stdata, E_METADATA, "Meta network: " .. tostring(metanetwork))
+			add_problem(t, stdata, E_METADATA, S("Meta network: @1", tostring(metanetwork)))
 		end
 		if station ~= metastation then
-			add_problem(t, stdata, E_METADATA, "Meta station: " .. tostring(metastation))
+			add_problem(t, stdata, E_METADATA, S("Meta station: @1", tostring(metastation)))
 		end
 		local node = get_node(stdata.pos)
 		if node and not travelnet_nodes[node.name] then
-			add_problem(t, stdata, E_NODENAME, "Wrong node: " .. tostring(node.name))
+			add_problem(t, stdata, E_NODENAME, S("Wrong node: @1", tostring(node.name)))
 		elseif not node then
-			add_problem(t, stdata, E_ENGINE, "Could not load node for position")
+			add_problem(t, stdata, E_ENGINE, S("Could not load node for position"))
 		end
 	end
 end
@@ -92,18 +94,18 @@ end
 local function check_station_data(t, owner, network, station, data)
 	if type(data) ~= "table" then
 		local stdata = { owner = owner, network = network, station = station }
-		add_problem(t, stdata, E_DATABASE, "Invalid data type: " .. type(data))
+		add_problem(t, stdata, E_DATABASE, S("Invalid data type: @1", type(data)))
 		return
 	end
 	local stdata = { pos = data.pos, owner = owner, network = network, station = station }
 	if type(data.timestamp) ~= "number" then
-		add_problem(t, stdata, E_TIMESTAMP, "Invalid timestamp type: " .. type(data.timestamp))
+		add_problem(t, stdata, E_TIMESTAMP, S("Invalid timestamp type: @1", type(data.timestamp)))
 	end
 	if type(data.pos) ~= "table" then
-		add_problem(t, stdata, E_POSITION, "Invalid pos type: " .. type(data.pos))
+		add_problem(t, stdata, E_POSITION, S("Invalid pos type: @1", type(data.pos)))
 	elseif not is_valid_pos(data.pos) then
 		add_problem(t, stdata, E_POSITION,
-			("Invalid pos axis type %s,%s,%s"):format(type(data.pos.x), type(data.pos.y), type(data.pos.z))
+			S("Invalid pos axis type @1,@2,@3", type(data.pos.x), type(data.pos.y), type(data.pos.z))
 		)
 	end
 end
@@ -118,7 +120,7 @@ local function find_duplicates(t, stdata)
 			if checked[id] then
 				add_problem(t,
 					{ pos = data.pos, owner = stdata.owner, network = stdata.network, station = station },
-					E_DUPLICATE, "Duplicate station: " .. checked[id]
+					E_DUPLICATE, S("Duplicate station: @1", checked[id])
 				)
 			else
 				checked[id] = station
@@ -146,17 +148,17 @@ local function find_problems(pos)
 	local station = meta:get("station_name")
 	local stdata = { pos = pos, owner = owner, network = network, station = station }
 	if not ns.player_exists(owner) then
-		add_problem(results, stdata, E_ENGINE, "Owner account not found")
+		add_problem(results, stdata, E_ENGINE, S("Owner account not found"))
 	end
 	local travelnets = travelnet.get_travelnets(owner)
 	if not owner then
-		add_problem(results, stdata, E_METADATA, "Invalid owner meta")
+		add_problem(results, stdata, E_METADATA, S("Invalid owner meta"))
 	elseif type(travelnets) ~= "table" then
-		add_problem(results, stdata, E_DATABASE, "All networks missing")
+		add_problem(results, stdata, E_DATABASE, S("All networks missing"))
 	elseif not network then
-		add_problem(results, stdata, E_METADATA, "Invalid network meta")
+		add_problem(results, stdata, E_METADATA, S("Invalid network meta"))
 	elseif type(travelnets[network]) ~= "table" then
-		add_problem(results, stdata, E_DATABASE, "Network not found")
+		add_problem(results, stdata, E_DATABASE, S("Network not found"))
 	else
 		find_duplicates(results, stdata)
 		find_invalid_nodes(results, stdata)
@@ -176,21 +178,23 @@ metatool.form.register_form("sharetool:validate-travelnet", {
 			width = 10,
 			height = 8,
 		}):raw(
-			("label[0.2,0.7;Network validation for %s owned by %s %s]")
-			:format(data.network, data.owner, error_count > 0 and "failed" or "passed")
+			("label[0.2,0.7;%s]"):format(minetest.formspec_escape(error_count > 0
+				and S("Network validation for @1 owned by @2 failed", data.network, data.owner)
+				or S("Network validation for @1 owned by @2 passed", data.network, data.owner)
+			))
 		):table({
-			name = "problems", label = "Problems found:",
+			name = "problems", label = S("Problems found:"),
 			y = 2, h = 5,
-			columns = {"pos", "station", "net", "owner", "problem"},
+			columns = {S("pos"), S("station"), S("net"), S("owner"), S("problem")},
 			values = data.problems
 		}):button({
-			label = "Remove invalid", name = "rm_invalid",
+			label = S("Remove invalid"), name = "rm_invalid",
 			y = 7, h = 0.8, xidx = 1, xcount = 3,
 		}):button({
-			label = "Remove duplicates", name = "rm_duplicates",
+			label = S("Remove duplicates"), name = "rm_duplicates",
 			y = 7, h = 0.8, xidx = 2, xcount = 3,
 		}):button({
-			label = "Cancel", name = "cancel", exit = true,
+			label = S("Cancel"), name = "cancel", exit = true,
 			y = 7, h = 0.8, xidx = 3, xcount = 3,
 		})
 		return form
@@ -203,7 +207,7 @@ metatool.form.register_form("sharetool:validate-travelnet", {
 					problem.netref[problem.station] = nil
 					-- Update problems data, mark problem as fixed
 					problem.code = E_SUCCESS
-					data.problems[index][5] = "FIXED: invalid node"
+					data.problems[index][5] = S("FIXED: invalid node")
 				end
 			end
 			return false
@@ -214,7 +218,7 @@ metatool.form.register_form("sharetool:validate-travelnet", {
 					problem.netref[problem.station] = nil
 					-- Update problems data, mark problem as fixed
 					problem.code = E_SUCCESS
-					data.problems[index][5] = "FIXED: duplicate station"
+					data.problems[index][5] = S("FIXED: duplicate station")
 				end
 			end
 			return false
@@ -228,22 +232,22 @@ metatool.form.register_form("sharetool:transfer-travelnet", {
 			width = 8,
 			height = 4.5,
 		}):raw(
-			("label[0.2,0.7;Transfer travelnet ownership at %s owned by %s]")
-			:format(metatool.util.pos_to_string(data.pos), data.owner)
+			("label[0.2,0.7;%s]"):format(minetest.formspec_escape(
+				S("Transfer travelnet ownership at @1 owned by @2", metatool.util.pos_to_string(data.pos), data.owner)
+			))
 		):raw(
-			("label[0.2,1.4;Does not mark travelnet as shared]")
-			:format(metatool.util.pos_to_string(data.pos), data.owner)
+			("label[0.2,1.4;%s]"):format(minetest.formspec_escape(S("Does not mark travelnet as shared")))
 		):field({
-			name = "owner", label = "New owner:", default = ns.shared_account,
+			name = "owner", label = S("New owner:"), default = ns.shared_account,
 			x = 1, y = 2.1, w = 3.9, h = 0.8
 		}):button({
-			label = "Transfer", name = "transfer",
+			label = S("Transfer"), name = "transfer",
 			y = 3.5, h = 0.8, xidx = 1, xcount = 3,
 		}):button({
-			label = "Validate", name = "validate",
+			label = S("Validate"), name = "validate",
 			y = 3.5, h = 0.8, xidx = 2, xcount = 3,
 		}):button({
-			label = "Cancel", name = "cancel", exit = true,
+			label = S("Cancel"), name = "cancel", exit = true,
 			y = 3.5, h = 0.8, xidx = 3, xcount = 3,
 		})
 		return form
@@ -252,13 +256,13 @@ metatool.form.register_form("sharetool:transfer-travelnet", {
 		if fields.transfer and fields.owner then
 			local name = player:get_player_name()
 			if not ns.player_exists(fields.owner) then
-				minetest.chat_send_player(name, ("Player %s not found, transfer failed"):format(fields.owner or "?"))
+				minetest.chat_send_player(name, S("Player @1 not found, transfer failed", fields.owner or "?"))
 				return false
 			end
 			-- All checks passed, transfer ownership
 			if ns:set_travelnet_owner(data.pos, player, fields.owner) then
 				minetest.chat_send_player(name,
-					("Ownership transfer completed, travelnet is now owned by %s"):format(fields.owner)
+					S("Ownership transfer completed, travelnet is now owned by @1", fields.owner)
 				)
 			end
 		elseif fields.validate then
@@ -307,7 +311,7 @@ function definition:copy(node, pos, player)
 	end
 	return {
 		success = success,
-		description = string.format("Claimed ownership of %s at %s", node.name, minetest.pos_to_string(pos))
+		description = S("Claimed ownership of @1 at @2", node.name, minetest.pos_to_string(pos))
 	}
 end
 
@@ -323,7 +327,7 @@ function definition:paste(node, pos, player, data)
 	end
 	return {
 		success = success,
-		description = string.format("Claimed ownership of %s at %s", node.name, minetest.pos_to_string(pos))
+		description = S("Claimed ownership of @1 at @2", node.name, minetest.pos_to_string(pos))
 	}
 end
 
@@ -335,8 +339,10 @@ function definition:info(node, pos, player, itemstack)
 	if not owner or not network or not station then
 		-- Either metadata is broken or travelnet is not yet configured
 		minetest.chat_send_player(player:get_player_name(),
-			("Station data for %s in network %s owned by %s not found, is this travelnet configured properly?")
-			:format(station or "?", network or "?", owner or "?")
+			S(
+			"Station data for @1 in network @2 owned by @3 not found, is this travelnet configured properly?",
+			station or "?", network or "?", owner or "?"
+			)
 		)
 		return
 	end

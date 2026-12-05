@@ -2,12 +2,13 @@
 -- Register teleport tubes for sharetool
 --
 
+local S = minetest.get_translator("sharetool")
+
 if not pipeworks or not pipeworks.tptube or not pipeworks.tptube.set_tube or not pipeworks.tptube.update_meta then
 	minetest.log("error", "loading teleport tubes for sharetool failed, update your pipeworks mod")
 	return
 end
 
-local S = metatool.S
 local getdesc = metatool.util.description --(pos, node, meta)
 local pipeworks_translator = minetest.get_translator("pipeworks")
 
@@ -100,7 +101,7 @@ local function transfer_to(newowner, node, pos, player)
 		if channel == raw_channel then
 			return {
 				success = false,
-				description = S("%s is already owner of %s", newowner, getdesc(pos, node, meta))
+				description = S("@1 is already owner of @2", newowner, getdesc(pos, node, meta))
 			}
 		end
 
@@ -119,19 +120,19 @@ metatool.form.register_form("sharetool:teleport-tube", {
 		}):label({
 			label = getdesc(data.pos), x = 0.2, y = 0.4,
 		}):field({
-			name = "channel", label = "New channel: " .. (data.msg or ""), default = data.channel,
+			name = "channel", label = S("New channel: @1", data.msg or ""), default = data.channel,
 			y = 1.2, h = 0.8, xidx = 1, xcount = 2
 		}):field({
-			name = "receive", label = "Receive: (truthy value)", default = data.receive,
+			name = "receive", label = S("Receive: (truthy value)"), default = data.receive,
 			y = 1.2, h = 0.8, xidx = 2, xcount = 2
 		}):button({
-			label = "Update", name = "update",
+			label = S("Update"), name = "update",
 			y = 2.2, h = 0.8, xidx = 1, xcount = 3,
 		}):button({
-			label = "Transfer", name = "transfer",
+			label = S("Transfer"), name = "transfer",
 			y = 2.2, h = 0.8, xidx = 2, xcount = 3,
 		}):button({
-			label = "Close", name = "cancel", exit = true,
+			label = S("Close"), name = "cancel", exit = true,
 			y = 2.2, h = 0.8, xidx = 3, xcount = 3,
 		})
 	end,
@@ -159,7 +160,7 @@ metatool.form.register_form("sharetool:teleport-tube", {
 				-- Change channel ownership and mark as shared node
 				set_channel(data.pos, minetest.get_meta(data.pos), channel, data.receive)
 			else
-				data.msg = "public, shared or yourself allowed"
+				data.msg = S("public, shared or yourself allowed")
 			end
 
 			data.channel = channel

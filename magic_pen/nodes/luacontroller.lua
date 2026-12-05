@@ -2,6 +2,8 @@
 -- Register lua controller and lua tube for Magic pen
 --
 
+local S = minetest.get_translator("magic_pen")
+
 local o2b_lookup = {
 	['0'] = '000',
 	['1'] = '001',
@@ -74,8 +76,8 @@ function definition:copy(node, pos, player)
 	local title, author = parse_comments(content)
 	local nicename = minetest.registered_nodes[node.name].description or node.name
 	local description = title
-		and ("%s: %s"):format(nicename, title)
-		or ("%s at %s"):format(nicename, minetest.pos_to_string(pos))
+		and S("@1: @2", nicename, title)
+		or S("@1 at @2", nicename, minetest.pos_to_string(pos))
 	return {
 		description = description,
 		content = content,

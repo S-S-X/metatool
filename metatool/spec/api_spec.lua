@@ -81,6 +81,21 @@ end)
 
 describe("Metatool API tool registration", function()
 
+	it("Display name falls back to description, then to registered name", function()
+		local named = metatool:register_tool('testname0', { description = 'Desc', name = 'Fancy' })
+		local described = metatool:register_tool('testname1', { description = 'Desc' })
+		local bare = metatool:register_tool('testname2', {})
+		assert.equals('Fancy', named.nice_name)
+		assert.equals('Desc', described.nice_name)
+		assert.equals('testname2', bare.nice_name)
+	end)
+
+	it("Deprecated name is an alias of itemname", function()
+		local tool = metatool:register_tool('testalias0', { description = 'Desc', name = 'Fancy' })
+		assert.equals('metatool:testalias0', tool.itemname)
+		assert.equals(tool.itemname, tool.name)
+	end)
+
 	it("Register tool default configuration", function()
 		-- Tool registration
 		local definition = {
@@ -100,6 +115,7 @@ describe("Metatool API tool registration", function()
 
 		assert.is_table(tool)
 		assert.equals("metatool:testtool0", tool.name)
+		assert.equals("metatool:testtool0", tool.itemname)
 
 		assert.is_table(tool)
 		assert.equals(definition.description, tool.description)
@@ -143,6 +159,7 @@ describe("Metatool API tool registration", function()
 
 		assert.is_table(tool)
 		assert.equals("metatool:testtool2", tool.name)
+		assert.equals("metatool:testtool2", tool.itemname)
 
 		assert.is_table(tool)
 		assert.equals(definition.description, tool.description)

@@ -2,6 +2,8 @@
 -- metatool:magic_pen is in game tool that allows copying text
 --
 
+local S = minetest.get_translator("magic_pen")
+
 local has_feather = not not minetest.registered_items['mobs:chicken_feather']
 local texture = has_feather and 'magic_pen_feather.png' or 'magic_pen_graphite.png'
 local ingredient = has_feather and 'mobs:chicken_feather' or 'group:stick'
@@ -13,8 +15,8 @@ local recipe = {
 }
 
 local tool = metatool:register_tool('magic_pen', {
-	description = 'Magic pen',
-	name = 'MagicPen',
+	description = S('Magic Pen'),
+	name = S('Magic Pen'),
 	texture = texture,
 	recipe = recipe,
 	settings = {

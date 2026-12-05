@@ -2,7 +2,12 @@
 -- Register teleport tube for tubetool
 --
 
-local S = metatool.S
+local S = minetest.get_translator("tubetool")
+local E = minetest.formspec_escape
+
+local function yes_no(value)
+	return value and S("yes") or S("no")
+end
 
 local nodenameprefix = "pipeworks:teleport_tube_"
 
@@ -22,18 +27,20 @@ metatool.form.register_form('tubetool:teleport_tube_list', {
 		for i,tube in ipairs(data.tubes) do
 			local dist = math.floor(tube.distance or -1)
 			list = list .. ",1" ..
-				"," .. (dist < 0 and "???" or dist) .. "m" .. (i==1 and " (targeted)" or "") ..
-				"," .. minetest.formspec_escape(metatool.util.pos_to_string(tube.pos)) ..
-				"," .. (tube.can_receive and "yes" or "no")
+				"," .. (dist < 0 and "???" or dist) .. "m" ..
+				(i==1 and (" " .. E(S("(targeted)"))) or "") ..
+				"," .. E(metatool.util.pos_to_string(tube.pos)) ..
+				"," .. E(yes_no(tube.can_receive))
 		end
 		local form = metatool.form.Form({ width = 8, height = 10 })
 		form:raw("label[0.1,0.5;" ..
-			"Found " .. #data.tubes .. " teleport tubes, channel: " ..
-			minetest.formspec_escape(data.channel) .. "]" ..
-			"button_exit[0,9;4,1;wp;Waypoint]" ..
-			"button_exit[4,9;4,1;exit;Exit]" ..
+			E(S("Found @1 teleport tubes, channel: @2", #data.tubes, data.channel)) .. "]" ..
+			"button_exit[0,9;4,1;wp;" .. E(S("Waypoint")) .. "]" ..
+			"button_exit[4,9;4,1;exit;" .. E(S("Exit")) .. "]" ..
 			"tablecolumns[indent;text,width=15;text,width=15;text,align=center]" ..
-			"table[0,1;8,8;items;1,Distance,Location,Receive" .. list .. ";]")
+			"table[0,1;8,8;items;1," .. E(S("Distance")) ..
+			"," .. E(S("Location")) ..
+			"," .. E(S("Receive")) .. list .. ";]")
 		return form
 	end,
 	on_receive = function(player, fields, data)
@@ -44,14 +51,14 @@ metatool.form.register_form('tubetool:teleport_tube_list', {
 			if tube and tube.pos and data.channel then
 				local id = player:hud_add({
 					hud_elem_type = "waypoint",
-					name = S("%s\n\nReceive: %s", data.channel, tube.can_receive and "yes" or "no"),
+					name = S("@1\n\nReceive: @2", data.channel, yes_no(tube.can_receive)),
 					text = "m",
 					number = 0xE0B020,
 					world_pos = tube.pos
 				})
 				minetest.after(60, function() if player then player:hud_remove(id) end end)
 			else
-				minetest.chat_send_player(player:get_player_name(), 'Invalid tube entry in database')
+				minetest.chat_send_player(player:get_player_name(), S('Invalid tube entry in database'))
 			end
 		elseif evt.type == "CHG" or evt.type == "DCL" then
 			tp_tube_form_index[name] = evt.row > 1 and evt.row - 1 or nil
@@ -73,7 +80,7 @@ function definition:before_info(pos, player)
 	if not ns.allow_teleport_tube_info(player, channel) then
 		minetest.chat_send_player(
 			player:get_player_name(),
-			('You are not allowed to list locations on channel %s.'):format(channel)
+			S('You are not allowed to list locations on channel @1.', channel)
 		)
 		return false
 	end
@@ -87,7 +94,7 @@ function definition:info(node, pos, player)
 	if not channel then
 		minetest.chat_send_player(
 			player:get_player_name(),
-			'Invalid channel, impossible to list connected tubes.'
+			S('Invalid channel, impossible to list connected tubes.')
 		)
 		return
 	end
@@ -103,7 +110,7 @@ function definition:copy(node, pos, player)
 	local receive = meta:get_int("can_receive")
 	local description
 	if channel == "" then
-		description = "Teleport tube configuration cleaner"
+		description = S("Teleport tube configuration cleaner")
 	else
 		description = meta:get_string("infotext")
 	end
@@ -125,7 +132,7 @@ function definition:paste(node, pos, player, data)
 		if owner ~= name and mode == ";" then
 			receive = 0
 			if type(player) == "userdata" then
-				minetest.chat_send_player(name, "Receive was disabled because you're not owner of private receiver.")
+				minetest.chat_send_player(name, S("Receive was disabled because you're not owner of private receiver."))
 			end
 		end
 	end

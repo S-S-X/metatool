@@ -2,6 +2,7 @@
 -- Register fallback node handler (wildcard node) for tubetool
 --
 
+local S = minetest.get_translator("tubetool")
 local ns = metatool.ns('tubetool')
 
 local definition = {
@@ -26,7 +27,7 @@ function definition:info(node, pos, player, itemstack)
 	if not channel or channel == "" then
 		minetest.chat_send_player(
 			player:get_player_name(),
-			'Invalid channel, impossible to list connected tubes.'
+			S('Invalid channel, impossible to list connected tubes.')
 		)
 		return
 	end
@@ -35,7 +36,7 @@ function definition:info(node, pos, player, itemstack)
 	if not ns.allow_teleport_tube_info(player, channel) then
 		minetest.chat_send_player(
 			player:get_player_name(),
-			('You are not allowed to list locations on stored channel %s.'):format(channel)
+			S('You are not allowed to list locations on stored channel @1.', channel)
 		)
 		return
 	end

@@ -1,13 +1,13 @@
 --
 -- metatool:containertool is in game tool that allows cloning container configuration
 --
-
+local S = minetest.get_translator("containertool")
 local key_item = minetest.get_modpath('adv_keys') and 'keys:key'
 	or (minetest.get_modpath('keys') and 'keys:skeleton_key' or 'default:gold_ingot')
 
 local tool = metatool:register_tool('containertool', {
-	description = 'Container tool',
-	name = 'Container tool',
+	description = S('Container Tool'),
+	name = S('Container Tool'),
 	texture = 'containertool.png',
 	recipe = {
 		{ '', '', 'default:mese_crystal' },
@@ -62,7 +62,7 @@ end
 
 local function description(meta, node, pos)
 	local nicename = meta:get("infotext") or minetest.registered_nodes[node.name].description or node.name
-	return ("%s at %s"):format(nicename, minetest.pos_to_string(pos))
+	return S("@1 at @2", nicename, minetest.pos_to_string(pos))
 end
 
 local function get_digiline_channel(meta, node)

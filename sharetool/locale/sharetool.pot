@@ -1,0 +1,280 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:57-0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: init.lua:18 init.lua:19
+msgid "Share Tool"
+msgstr ""
+
+#: init.lua:35
+msgid "Node @1 ownership changed to @2"
+msgstr ""
+
+#: init.lua:36
+msgid "Failed @1 ownership change to @2"
+msgstr ""
+
+#: init.lua:71
+msgid "Player @1 not found."
+msgstr ""
+
+#: init.lua:77
+msgid "Invalid area id."
+msgstr ""
+
+#: init.lua:78
+msgid "Area @1 not found from database."
+msgstr ""
+
+#: init.lua:117
+msgid "Too many travelnets attached to network @1 owned by @2."
+msgstr ""
+
+#: init.lua:125
+msgid "Travelnet network @1 owned by @2 already has station @3 at @4."
+msgstr ""
+
+#: nodes/any.lua:115
+msgid "Transfer node/area ownership @1,@2,@3 radius @4"
+msgstr ""
+
+#: nodes/any.lua:118
+msgid "New owner: @1"
+msgstr ""
+
+#: nodes/any.lua:121
+msgid "Radius: (max @1)@2"
+msgstr ""
+
+#: nodes/any.lua:124
+msgid "Node owners:"
+msgstr ""
+
+#: nodes/any.lua:126
+msgid "node"
+msgstr ""
+
+#: nodes/any.lua:126 nodes/travelnet.lua:188
+msgid "pos"
+msgstr ""
+
+#: nodes/any.lua:126 nodes/any.lua:131 nodes/travelnet.lua:188
+msgid "owner"
+msgstr ""
+
+#: nodes/any.lua:129
+msgid "Protection areas:"
+msgstr ""
+
+#: nodes/any.lua:131
+msgid "id"
+msgstr ""
+
+#: nodes/any.lua:131
+msgid "name"
+msgstr ""
+
+#: nodes/any.lua:134 nodes/pipeworks.lua:132 nodes/travelnet.lua:244
+msgid "Transfer"
+msgstr ""
+
+#: nodes/any.lua:137
+msgid "Reload"
+msgstr ""
+
+#: nodes/any.lua:140 nodes/pipeworks.lua:135
+msgid "Close"
+msgstr ""
+
+#: nodes/any.lua:154
+msgid "Player not found!"
+msgstr ""
+
+#: nodes/any.lua:156
+msgid "Invalid or too large radius, transfer failed"
+msgstr ""
+
+#: nodes/any.lua:158
+msgid "Area is protected, transfer failed"
+msgstr ""
+
+#: nodes/any.lua:171
+msgid "Ownership transfer completed, area is now owned by @1"
+msgstr ""
+
+#: nodes/book.lua:64 nodes/digiline_global_memory.lua:39 nodes/mapserver.lua:53
+#: nodes/missions.lua:45 nodes/travelnet.lua:314 nodes/travelnet.lua:330
+msgid "Claimed ownership of @1 at @2"
+msgstr ""
+
+#: nodes/pipeworks.lua:104
+msgid "@1 is already owner of @2"
+msgstr ""
+
+#: nodes/pipeworks.lua:123
+msgid "New channel: @1"
+msgstr ""
+
+#: nodes/pipeworks.lua:126
+msgid "Receive: (truthy value)"
+msgstr ""
+
+#: nodes/pipeworks.lua:129
+msgid "Update"
+msgstr ""
+
+#: nodes/pipeworks.lua:163
+msgid "public, shared or yourself allowed"
+msgstr ""
+
+#: nodes/travelnet.lua:74
+msgid "Meta owner: @1"
+msgstr ""
+
+#: nodes/travelnet.lua:77
+msgid "Meta owner account not found"
+msgstr ""
+
+#: nodes/travelnet.lua:80
+msgid "Meta network: @1"
+msgstr ""
+
+#: nodes/travelnet.lua:83
+msgid "Meta station: @1"
+msgstr ""
+
+#: nodes/travelnet.lua:87
+msgid "Wrong node: @1"
+msgstr ""
+
+#: nodes/travelnet.lua:89
+msgid "Could not load node for position"
+msgstr ""
+
+#: nodes/travelnet.lua:97
+msgid "Invalid data type: @1"
+msgstr ""
+
+#: nodes/travelnet.lua:102
+msgid "Invalid timestamp type: @1"
+msgstr ""
+
+#: nodes/travelnet.lua:105
+msgid "Invalid pos type: @1"
+msgstr ""
+
+#: nodes/travelnet.lua:108
+msgid "Invalid pos axis type @1,@2,@3"
+msgstr ""
+
+#: nodes/travelnet.lua:123
+msgid "Duplicate station: @1"
+msgstr ""
+
+#: nodes/travelnet.lua:151
+msgid "Owner account not found"
+msgstr ""
+
+#: nodes/travelnet.lua:155
+msgid "Invalid owner meta"
+msgstr ""
+
+#: nodes/travelnet.lua:157
+msgid "All networks missing"
+msgstr ""
+
+#: nodes/travelnet.lua:159
+msgid "Invalid network meta"
+msgstr ""
+
+#: nodes/travelnet.lua:161
+msgid "Network not found"
+msgstr ""
+
+#: nodes/travelnet.lua:182
+msgid "Network validation for @1 owned by @2 failed"
+msgstr ""
+
+#: nodes/travelnet.lua:183
+msgid "Network validation for @1 owned by @2 passed"
+msgstr ""
+
+#: nodes/travelnet.lua:186
+msgid "Problems found:"
+msgstr ""
+
+#: nodes/travelnet.lua:188
+msgid "station"
+msgstr ""
+
+#: nodes/travelnet.lua:188
+msgid "net"
+msgstr ""
+
+#: nodes/travelnet.lua:188
+msgid "problem"
+msgstr ""
+
+#: nodes/travelnet.lua:191
+msgid "Remove invalid"
+msgstr ""
+
+#: nodes/travelnet.lua:194
+msgid "Remove duplicates"
+msgstr ""
+
+#: nodes/travelnet.lua:197 nodes/travelnet.lua:250
+msgid "Cancel"
+msgstr ""
+
+#: nodes/travelnet.lua:210
+msgid "FIXED: invalid node"
+msgstr ""
+
+#: nodes/travelnet.lua:221
+msgid "FIXED: duplicate station"
+msgstr ""
+
+#: nodes/travelnet.lua:236
+msgid "Transfer travelnet ownership at @1 owned by @2"
+msgstr ""
+
+#: nodes/travelnet.lua:239
+msgid "Does not mark travelnet as shared"
+msgstr ""
+
+#: nodes/travelnet.lua:241
+msgid "New owner:"
+msgstr ""
+
+#: nodes/travelnet.lua:247
+msgid "Validate"
+msgstr ""
+
+#: nodes/travelnet.lua:259
+msgid "Player @1 not found, transfer failed"
+msgstr ""
+
+#: nodes/travelnet.lua:265
+msgid "Ownership transfer completed, travelnet is now owned by @1"
+msgstr ""
+
+#: nodes/travelnet.lua:343
+msgid ""
+"Station data for @1 in network @2 owned by @3 not found, is this travelnet "
+"configured properly?"
+msgstr ""

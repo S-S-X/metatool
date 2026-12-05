@@ -1,5 +1,5 @@
 
-local S = metatool.S
+local S = minetest.get_translator("metatool")
 
 metatool.util = {}
 
@@ -18,7 +18,7 @@ function metatool.util.description(pos, node, meta)
 	node = node or minetest.get_node(pos)
 	meta = meta or minetest.get_meta(pos)
 	local nicename = meta:get("infotext") or minetest.registered_nodes[node.name].description or node.name
-	return ("%s at %s"):format(nicename, metatool.util.pos_to_string(pos))
+	return S("@1 at @2", nicename, metatool.util.pos_to_string(pos))
 end
 
 function metatool.util.area_in_area(a, b)
@@ -38,7 +38,7 @@ function metatool.transform_tool_name(name, mtprefix)
 	elseif #parts == 1 and parts[1] ~= 'metatool' then
 		return (mtprefix and ':' or '') .. 'metatool:' .. parts[1]
 	end
-	-- print(S('Invalid metatool name %s', name))
+	-- print(F('Invalid metatool name %s', name))
 end
 
 function metatool.check_privs(player, privs)
@@ -72,7 +72,7 @@ function metatool.write_data(itemstack, data, description, tool)
 		local datastring = minetest.serialize(data)
 		local storage_size = tool and tonumber(tool.settings.storage_size)
 		if storage_size and #datastring > storage_size then
-			return S('Cannot store %d bytes, max storage for %s is %d bytes',
+			return S('Cannot store @1 bytes, max storage for @2 is @3 bytes',
 				#datastring, tool.nice_name, tool.settings.storage_size)
 		end
 		meta:set_string('data', datastring)

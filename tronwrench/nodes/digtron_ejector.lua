@@ -2,6 +2,8 @@
 -- Register digtron ejector for tronwrench
 --
 
+local S = minetest.get_translator("tronwrench")
+
 local definition = {
 	name = 'digtron_ejector',
 	nodes = "digtron:inventory_ejector",

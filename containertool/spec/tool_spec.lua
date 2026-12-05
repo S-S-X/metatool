@@ -10,6 +10,7 @@ mineunit("player")
 mineunit("protection")
 mineunit("default/functions")
 
+-- In case translations are used, S for S() wrapped strings
 _G.S = _G.S or function(s) return s end
 
 fixture("metatool")
@@ -22,6 +23,7 @@ sourcefile("init")
 mineunit:mods_loaded()
 
 local TOOL_NAME = "metatool:containertool"
+local S = minetest.get_translator("containertool")
 
 local P = {
 	protected_chest      = {x=0, y=0, z=0},
@@ -192,7 +194,7 @@ describe("Tool behavior", function()
 
 			-- Check returned tool stack
 			assert.not_nil(return_stack)
-			assert.equals("Technic chest at (0,0,0)", return_stack:get_description())
+			assert.equals(S("@1 at @2", "Technic chest", "(0,0,0)"), return_stack:get_description())
 
 			-- Check tool data
 			local data = return_stack:get_meta():get("data")
@@ -225,7 +227,7 @@ describe("Tool behavior", function()
 
 			-- Check returned tool stack
 			assert.not_nil(return_stack)
-			assert.equals("Self-Contained Injector at (0,2,0)", return_stack:get_description())
+			assert.equals(S("@1 at @2", "Self-Contained Injector", "(0,2,0)"), return_stack:get_description())
 
 			-- Check tool data
 			local data = return_stack:get_meta():get("data")
@@ -258,7 +260,7 @@ describe("Tool behavior", function()
 
 			-- Check returned tool stack
 			assert.not_nil(return_stack)
-			assert.equals("Technic chest at (0,1,0)", return_stack:get_description())
+			assert.equals(S("@1 at @2", "Technic chest", "(0,1,0)"), return_stack:get_description())
 
 			-- Check tool data
 			local data = return_stack:get_meta():get("data")
@@ -288,7 +290,7 @@ describe("Tool behavior", function()
 
 			-- Check returned tool stack
 			assert.not_nil(return_stack)
-			assert.equals("Self-Contained Injector at (0,3,0)", return_stack:get_description())
+			assert.equals(S("@1 at @2", "Self-Contained Injector", "(0,3,0)"), return_stack:get_description())
 
 			-- Check tool data
 			local data = return_stack:get_meta():get("data")
@@ -318,7 +320,7 @@ describe("Tool behavior", function()
 
 			-- Check returned tool stack
 			assert.not_nil(return_stack)
-			assert.equals("Technic chest at (0,4,0)", return_stack:get_description())
+			assert.equals(S("@1 at @2", "Technic chest", "(0,4,0)"), return_stack:get_description())
 
 			-- Check tool data
 			local data = return_stack:get_meta():get("data")
@@ -351,7 +353,7 @@ describe("Tool behavior", function()
 
 			-- Check returned tool stack
 			assert.not_nil(return_stack)
-			assert.equals("Technic chest at (0,4,0)", return_stack:get_description())
+			assert.equals(S("@1 at @2", "Technic chest", "(0,4,0)"), return_stack:get_description())
 
 			-- Check tool data
 			local data = return_stack:get_meta():get("data")

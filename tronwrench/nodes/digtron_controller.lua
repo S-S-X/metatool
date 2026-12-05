@@ -2,6 +2,8 @@
 -- Register digtron controller for tronwrench
 --
 
+local S = minetest.get_translator("tronwrench")
+
 local definition = {
 	name = 'digtron_controller',
 	nodes = "digtron:auto_controller",
@@ -27,7 +29,7 @@ function definition:paste(node, pos, player, data)
 	local meta = minetest.get_meta(pos)
 	local inv = meta:get_inventory()
 	if inv:get_size("stop") ~= 1 then
-		minetest.chat_send_player(player:get_player_name(), "Cannot get inventory, your digtron might be broken")
+		minetest.chat_send_player(player:get_player_name(), S("Cannot get inventory, your digtron might be broken"))
 		return
 	end
 	if not data.nodename then

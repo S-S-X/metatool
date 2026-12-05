@@ -5,6 +5,7 @@
 -- Default radius for operation, area is cube and side length is RADIUS * 2 + 1
 local RADIUS = 5
 
+local S = minetest.get_translator("sharetool")
 local ns = metatool.ns("sharetool")
 
 local get_meta = minetest.get_meta
@@ -110,32 +111,33 @@ metatool.form.register_form("sharetool:transfer-ownership", {
 			width = 10,
 			height = 11,
 		}):raw(
-			("label[0.2,0.5;Transfer node/area ownership %d,%d,%d radius %d]")
-			:format(data.pos.x, data.pos.y, data.pos.z, radius)
+			("label[0.2,0.5;%s]"):format(minetest.formspec_escape(
+				S("Transfer node/area ownership @1,@2,@3 radius @4", data.pos.x, data.pos.y, data.pos.z, radius)
+			))
 		):field({
-			name = "owner", label = "New owner: " .. msg, default = data.new_owner or ns.shared_account,
+			name = "owner", label = S("New owner: @1", msg), default = data.new_owner or ns.shared_account,
 			y = 1, h = 0.8, xidx = 1, xcount = 2
 		}):field({
-			name = "radius", label = "Radius: (max " .. max_radius .. ")" .. radius, default = radius,
+			name = "radius", label = S("Radius: (max @1)@2", max_radius, radius), default = radius,
 			y = 1, h = 0.8, xidx = 2, xcount = 2
 		}):table({
-			name = "owners", label = "Node owners:",
+			name = "owners", label = S("Node owners:"),
 			y = 2, h = 4, yidx = 1, ycount = 2,
-			columns = {"node", "pos", "owner"},
+			columns = {S("node"), S("pos"), S("owner")},
 			values = data.owners
 		}):table({
-			name = "areas", label = "Protection areas:",
+			name = "areas", label = S("Protection areas:"),
 			y = 2, h = 4, yidx = 2, ycount = 2,
-			columns = {"id", "owner", "name"},
+			columns = {S("id"), S("owner"), S("name")},
 			values = data.areas
 		}):button({
-			label = "Transfer", name = "transfer",
+			label = S("Transfer"), name = "transfer",
 			y = 10.2, h = 0.8, xidx = 1, xcount = 3,
 		}):button({
-			label = "Reload", name = "reload",
+			label = S("Reload"), name = "reload",
 			y = 10.2, h = 0.8, xidx = 2, xcount = 3,
 		}):button({
-			label = "Close", name = "cancel", exit = true,
+			label = S("Close"), name = "cancel", exit = true,
 			y = 10.2, h = 0.8, xidx = 3, xcount = 3,
 		})
 		return form
@@ -149,11 +151,11 @@ metatool.form.register_form("sharetool:transfer-ownership", {
 			local maxpos = vector.add(data.pos, radius)
 			local name = player:get_player_name()
 			if not ns.player_exists(fields.owner) then
-				data.msg = "Player not found!"
+				data.msg = S("Player not found!")
 			elseif not valid_radius then
-				minetest.chat_send_player(name, "Invalid or too large radius, transfer failed")
+				minetest.chat_send_player(name, S("Invalid or too large radius, transfer failed"))
 			elseif is_area_protected(data.pos, radius, player) then
-				minetest.chat_send_player(name, "Area is protected, transfer failed")
+				minetest.chat_send_player(name, S("Area is protected, transfer failed"))
 			elseif fields.transfer then
 				-- All checks passed, transfer ownership
 				transfer_nodes(minpos, maxpos, fields.owner, player)
@@ -166,7 +168,7 @@ metatool.form.register_form("sharetool:transfer-ownership", {
 				end
 				-- Confirmation, update form table data
 				minetest.chat_send_player(name,
-					("Ownership transfer completed, area is now owned by %s"):format(fields.owner)
+					S("Ownership transfer completed, area is now owned by @1", fields.owner)
 				)
 			end
 			data.radius = radius

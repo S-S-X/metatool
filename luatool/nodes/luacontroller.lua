@@ -2,6 +2,8 @@
 -- Register lua controller for luatool
 --
 
+local S = minetest.get_translator("luatool")
+
 local o2b_lookup = {
 	['0'] = '000',
 	['1'] = '001',
@@ -59,7 +61,7 @@ function definition:copy(node, pos, player)
 
 	-- return data required for replicating this controller settings
 	return {
-		description = string.format("Lua controller at %s", minetest.pos_to_string(pos)),
+		description = S("Lua controller at @1", minetest.pos_to_string(pos)),
 		code = code,
 	}
 end

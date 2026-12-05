@@ -2,6 +2,8 @@
 -- Register travelnet for Magic pen
 --
 
+local S = minetest.get_translator("magic_pen")
+
 local function fmt_station(name, data, include_coords)
 	if type(name) ~= "string" then
 		name = "<invalid station data>"
@@ -69,7 +71,7 @@ function definition:copy(node, pos, player)
 	end
 	local nicename = minetest.registered_nodes[node.name].description or node.name
 	return {
-		description = ("%s at %s"):format(nicename, minetest.pos_to_string(pos)),
+		description = S("@1 at @2", nicename, minetest.pos_to_string(pos)),
 		content = table.concat(stations, "\n"),
 		title = network,
 		source = owner,

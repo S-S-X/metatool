@@ -3,6 +3,8 @@
 -- https://gitlab.com/VanessaE/homedecor_modpack/-/tree/master/homedecor_books
 --
 
+local S = minetest.get_translator("magic_pen")
+
 -- books
 local nodes = {}
 
@@ -32,7 +34,7 @@ local definition = {
 function definition:copy(node, pos, player)
 	local meta = minetest.get_meta(pos)
 	return {
-		description = ("%s at %s"):format(node.name, minetest.pos_to_string(pos)),
+		description = S("@1 at @2", node.name, minetest.pos_to_string(pos)),
 		source = meta:get("owner"),
 		title = meta:get("title"),
 		content = meta:get("text"),

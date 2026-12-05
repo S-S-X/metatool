@@ -2,6 +2,8 @@
 -- Register digtron crate for Magic pen
 --
 
+local S = minetest.get_translator("magic_pen")
+
 local definition = {
 	name = 'digtron_crate',
 	nodes = {
@@ -56,7 +58,7 @@ function definition:copy(node, pos, player)
 	--luacheck: read globals DigtronLayout
 	local layout = DigtronLayout.deserialize(layout_string)
 	return {
-		description = ("%s at %s"):format(node.name, minetest.pos_to_string(pos)),
+		description = S("@1 at @2", node.name, minetest.pos_to_string(pos)),
 		source = meta:get("owner"),
 		title = meta:get("title"),
 		content = layout and layout_to_text(layout),

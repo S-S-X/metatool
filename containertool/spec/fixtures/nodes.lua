@@ -1,3 +1,5 @@
+local S = minetest.get_translator("containertool")
+
 minetest.register_node(":technic:test_chest", {
 	description = "Technic chest",
 	groups = {
