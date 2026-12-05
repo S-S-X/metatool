@@ -5,7 +5,7 @@
 -- Collect nodes and on_receive_fields callback functions (no API available)
 local nodes = {}
 local on_receive_fields = {}
-for nodename, nodedef in pairs(minetest.registered_nodes) do
+for nodename, nodedef in pairs(core.registered_nodes) do
 	if nodedef.groups and nodedef.groups.technic_chest then
 		-- Match found, add to registration list
 		table.insert(nodes, nodename)
@@ -19,7 +19,7 @@ local basenode2colornode = {}
 for _, nodename in ipairs(nodes) do
 	for i,colordef in ipairs(technic.chests.colors) do
 		local color_nodename = nodename .. "_" .. colordef[1]
-		local nodedef = minetest.registered_nodes[color_nodename]
+		local nodedef = core.registered_nodes[color_nodename]
 		if nodedef and nodedef.groups and nodedef.groups.technic_chest then
 			colornode2basenode[color_nodename] = nodename
 			if not basenode2colornode[nodename] then basenode2colornode[nodename] = {} end
@@ -61,7 +61,7 @@ local function set_color(meta, node, pos, color)
 		end
 		if newname and newname ~= node.name then
 			node.name = newname
-			minetest.swap_node(pos, node)
+			core.swap_node(pos, node)
 			set_string(meta, "color", is_color and color or "")
 		end
 	end
@@ -82,7 +82,7 @@ function definition:before_write(pos, player)
 end
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local has_color = not not (basenode2colornode[node.name] or colornode2basenode[node.name])
 	-- Read common data like owner, splitstacks, channel etc.
 	local data = get_common_attributes(meta, node, pos, player)
@@ -105,7 +105,7 @@ function definition:copy(node, pos, player)
 end
 
 function definition:paste(node, pos, player, data)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	-- Information/interface
 	set_color(meta, node, pos, data.color)
 	set_int(meta, "sort_mode", data.sort_mode)

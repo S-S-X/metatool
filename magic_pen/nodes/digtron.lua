@@ -13,8 +13,8 @@ local definition = {
 }
 
 local digtron_on_receive_fields
-if minetest.registered_nodes["digtron:loaded_crate"] then
-	digtron_on_receive_fields = minetest.registered_nodes["digtron:loaded_crate"].on_receive_fields
+if core.registered_nodes["digtron:loaded_crate"] then
+	digtron_on_receive_fields = core.registered_nodes["digtron:loaded_crate"].on_receive_fields
 end
 local get_content_title = metatool.ns('magic_pen').get_content_title
 
@@ -51,12 +51,12 @@ local function layout_to_text(layout)
 end
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local layout_string = meta:get_string("crated_layout")
 	--luacheck: read globals DigtronLayout
 	local layout = DigtronLayout.deserialize(layout_string)
 	return {
-		description = ("%s at %s"):format(node.name, minetest.pos_to_string(pos)),
+		description = ("%s at %s"):format(node.name, core.pos_to_string(pos)),
 		source = meta:get("owner"),
 		title = meta:get("title"),
 		content = layout and layout_to_text(layout),

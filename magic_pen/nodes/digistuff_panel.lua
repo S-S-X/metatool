@@ -12,12 +12,12 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local content = meta:get("text")
 	local title = get_content_title(content)
-	local nicename = minetest.registered_nodes[node.name].description or node.name
+	local nicename = core.registered_nodes[node.name].description or node.name
 	return {
-		description = ("%s at %s"):format(nicename, minetest.pos_to_string(pos)),
+		description = ("%s at %s"):format(nicename, core.pos_to_string(pos)),
 		content = content,
 		title = title,
 		source = meta:get("owner"),

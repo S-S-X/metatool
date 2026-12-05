@@ -17,7 +17,7 @@ local set_splitstacks = ns.set_splitstacks
 -- Collect nodes and on_receive_fields callback functions
 local nodes = {}
 local on_receive_fields = {}
-for nodename, nodedef in pairs(minetest.registered_nodes) do
+for nodename, nodedef in pairs(core.registered_nodes) do
 	if is_tubedevice(nodename) and not is_blacklisted(nodename) then
 		-- Match found, add to registration list
 		table.insert(nodes, nodename)
@@ -36,22 +36,22 @@ local definition = {
 
 function definition:before_write(pos, player)
 	-- Stay safe and check both owner and protection for unknown nodes
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local owner = meta:get("owner")
 	local owner_check = owner == nil or owner == player:get_player_name()
 	if not owner_check then
-		minetest.record_protection_violation(pos, player:get_player_name())
+		core.record_protection_violation(pos, player:get_player_name())
 	end
 	return owner_check and metatool.before_write(self, pos, player)
 end
 
 function definition:copy(node, pos, player)
 	-- Read common data like owner, splitstacks, channel etc.
-	return get_common_attributes(minetest.get_meta(pos), node, pos, player)
+	return get_common_attributes(core.get_meta(pos), node, pos, player)
 end
 
 function definition:paste(node, pos, player, data)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	set_key_lock_secret(meta, data, node)
 	set_splitstacks(meta, data, node, pos)
 	set_digiline_meta(meta, {channel = data.channel}, node)

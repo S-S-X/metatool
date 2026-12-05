@@ -38,9 +38,9 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	return {
-		description = string.format("Microcontroller at %s", minetest.pos_to_string(pos)),
+		description = string.format("Microcontroller at %s", core.pos_to_string(pos)),
 		content = meta:get_string("code"),
 	}
 end

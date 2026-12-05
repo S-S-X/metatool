@@ -2,8 +2,8 @@
 -- metatool:containertool is in game tool that allows cloning container configuration
 --
 
-local key_item = minetest.get_modpath('adv_keys') and 'keys:key'
-	or (minetest.get_modpath('keys') and 'keys:skeleton_key' or 'default:gold_ingot')
+local key_item = core.get_modpath('adv_keys') and 'keys:key'
+	or (core.get_modpath('keys') and 'keys:skeleton_key' or 'default:gold_ingot')
 
 local tool = metatool:register_tool('containertool', {
 	description = 'Container tool',
@@ -39,30 +39,30 @@ local function is_blacklisted(name)
 end
 
 local function has_digiline(name)
-	local nodedef = minetest.registered_nodes[name]
+	local nodedef = core.registered_nodes[name]
 	return nodedef and nodedef.digiline and nodedef.digiline.receptor
 end
 
 local function has_key_lock(name)
-	local nodedef = minetest.registered_nodes[name]
+	local nodedef = core.registered_nodes[name]
 	return nodedef and type(nodedef.on_skeleton_key_use) == "function"
 end
 
 local function is_tubedevice(name, pos)
-	local nodedef = minetest.registered_nodes[name]
+	local nodedef = core.registered_nodes[name]
 	if nodedef and nodedef.groups and nodedef.groups.tubedevice_receiver then
 		if nodedef.tube and (not pos or nodedef.tube.input_inventory) then
 			return true
 		elseif pos then
-			local formspec = minetest.get_meta(pos):get("formspec")
+			local formspec = core.get_meta(pos):get("formspec")
 			return formspec and formspec:find("fs_helpers_cycling:%d+:splitstacks")
 		end
 	end
 end
 
 local function description(meta, node, pos)
-	local nicename = meta:get("infotext") or minetest.registered_nodes[node.name].description or node.name
-	return ("%s at %s"):format(nicename, minetest.pos_to_string(pos))
+	local nicename = meta:get("infotext") or core.registered_nodes[node.name].description or node.name
+	return ("%s at %s"):format(nicename, core.pos_to_string(pos))
 end
 
 local function get_digiline_channel(meta, node)
@@ -133,7 +133,7 @@ tool:ns({
 })
 
 -- nodes
-local modpath = minetest.get_modpath('containertool')
+local modpath = core.get_modpath('containertool')
 tool:load_node_definition(dofile(modpath .. '/nodes/technic_chests.lua'))
 tool:load_node_definition(dofile(modpath .. '/nodes/technic_injector.lua'))
 tool:load_node_definition(dofile(modpath .. '/nodes/more_chests_shared.lua'))
@@ -143,6 +143,6 @@ tool:load_node_definition(dofile(modpath .. '/nodes/drawers.lua'))
 tool:load_node_definition(dofile(modpath .. '/nodes/jumpdrive.lua'))
 
 -- Register after everything else, default behavior for nodes that seems to be compatible
-minetest.register_on_mods_loaded(function()
+core.register_on_mods_loaded(function()
 	tool:load_node_definition(dofile(modpath .. '/nodes/common_defaults.lua'))
 end)

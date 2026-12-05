@@ -1,6 +1,6 @@
 
 local S = metatool.S
-local formspec_escape = minetest.formspec_escape
+local formspec_escape = core.formspec_escape
 
 local function formspec_content(value, default)
 	return formspec_escape(value or default or "")
@@ -194,8 +194,8 @@ function metatool.form.register_global_handler()
 	if not global_form_handler_registered then
 		global_form_handler_registered = true
 		print("metatool.form.register_global_handler Registering global formspec handler for Metatool")
-		minetest.register_on_player_receive_fields(metatool.form.on_receive)
-		minetest.register_on_leaveplayer(destroy_formdata)
+		core.register_on_player_receive_fields(metatool.form.on_receive)
+		core.register_on_leaveplayer(destroy_formdata)
 	end
 end
 
@@ -211,7 +211,7 @@ function metatool.form.on_receive(player, formname, fields)
 		local data = formdata[playername]
 		local name = data and data.name
 		if name ~= formname then
-			minetest.chat_send_player(playername, "Bug: Form name mismatch: " .. formname)
+			core.chat_send_player(playername, "Bug: Form name mismatch: " .. formname)
 			return true
 		end
 		local secure = data and data.nonce == matcher()
@@ -220,10 +220,10 @@ function metatool.form.on_receive(player, formname, fields)
 		if secure then
 			result = metatool.form.handlers[formname].on_receive(player, fields, data.data, secure)
 		elseif not fields.quit then
-			minetest.chat_send_player(playername, "Bug: Invalid security token for form " .. formname)
+			core.chat_send_player(playername, "Bug: Invalid security token for form " .. formname)
 		end
 		if result and not fields.quit then
-			minetest.close_formspec(playername, formname)
+			core.close_formspec(playername, formname)
 		end
 		if fields.quit and data then
 			formdata[playername] = nil
@@ -276,7 +276,7 @@ function metatool.form.show(player, formname, data)
 		local form = metatool.form.on_create(player, name, data)
 		local playername = player:get_player_name()
 		if type(form) ~= "table" then
-			minetest.chat_send_player(playername, "Bug: Attempt to open invalid form " .. formname)
+			core.chat_send_player(playername, "Bug: Attempt to open invalid form " .. formname)
 			return
 		end
 		if metatool.form.handlers[name].on_receive then
@@ -288,8 +288,8 @@ function metatool.form.show(player, formname, data)
 			}
 		end
 		-- Show form to player
-		minetest.show_formspec(playername, name .. "~" .. nonce, form:render())
+		core.show_formspec(playername, name .. "~" .. nonce, form:render())
 	else
-		minetest.chat_send_player(player:get_player_name(), "Bug: Metatool form does not exist " .. formname)
+		core.chat_send_player(player:get_player_name(), "Bug: Metatool form does not exist " .. formname)
 	end
 end

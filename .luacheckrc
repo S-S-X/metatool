@@ -10,7 +10,7 @@ globals = {
 
 read_globals = {
 	-- Engine
-	"minetest",
+	"core",
 	"vector",
 	"ItemStack",
 	"Settings",

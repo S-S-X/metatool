@@ -13,8 +13,8 @@ mineunit("default/functions")
 fixture("metatool")
 fixture("pipeworks")
 
-minetest.register_node(":default:dirt", {})
-minetest.register_node(":digiline_global_memory:controller", {})
+core.register_node(":default:dirt", {})
+core.register_node(":digiline_global_memory:controller", {})
 
 sourcefile("../metatool/init")
 sourcefile("init")
@@ -25,9 +25,9 @@ local TOOL_NAME = "metatool:sharetool"
 
 world.set_node({x=0,y=0,z=0}, "default:dirt")
 world.set_node({x=1,y=1,z=1}, "default:dirt")
-minetest.get_meta({x=1,y=1,z=1}):set_string("owner", "SX")
+core.get_meta({x=1,y=1,z=1}):set_string("owner", "SX")
 world.set_node({x=0,y=1,z=1}, "digiline_global_memory:controller")
-minetest.get_meta({x=0,y=1,z=1}):set_string("owner", "SX")
+core.get_meta({x=0,y=1,z=1}):set_string("owner", "SX")
 
 local function get_pointed_thing(pos)
 	pos = pos or {x=0,y=0,z=0}

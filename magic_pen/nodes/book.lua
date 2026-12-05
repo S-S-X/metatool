@@ -30,9 +30,9 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	return {
-		description = ("%s at %s"):format(node.name, minetest.pos_to_string(pos)),
+		description = ("%s at %s"):format(node.name, core.pos_to_string(pos)),
 		source = meta:get("owner"),
 		title = meta:get("title"),
 		content = meta:get("text"),
@@ -40,7 +40,7 @@ function definition:copy(node, pos, player)
 end
 
 function definition:paste(node, pos, player, data)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	if data.title then
 		meta:set_string("title", data.title)
 		meta:set_string("infotext", data.title)

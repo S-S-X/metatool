@@ -11,7 +11,7 @@ local definition = {
 local get_content_title = metatool.ns('magic_pen').get_content_title
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local infotext = meta:get("infotext")
 	if infotext then
 		local title = get_content_title(infotext:gsub("[\r\n]",""), 80)

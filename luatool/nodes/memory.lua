@@ -15,7 +15,7 @@ local definition = {
 }
 
 function definition:info(node, pos, player, itemstack)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local mem = {}
 	local fields = meta:to_table().fields or {}
 	for key, data in pairs(fields) do
@@ -27,7 +27,7 @@ function definition:info(node, pos, player, itemstack)
 end
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local mem = {}
 	local fields = meta:to_table().fields
 	if type(fields) == "table" then
@@ -38,7 +38,7 @@ function definition:copy(node, pos, player)
 		end
 		if next(mem) then
 			return {
-				description = string.format("%s at %s", node.name, minetest.pos_to_string(pos)),
+				description = string.format("%s at %s", node.name, core.pos_to_string(pos)),
 				mem = mem,
 			}
 		end
@@ -47,7 +47,7 @@ end
 
 function definition:paste(node, pos, player, data)
 	if data.mem then
-		local meta = minetest.get_meta(pos)
+		local meta = core.get_meta(pos)
 		for key, value in pairs(data.mem) do
 			meta:set_string(key, value)
 		end

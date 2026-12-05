@@ -18,7 +18,7 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local source = meta:get("owner")
 	local title
 	if player:get_player_name() == source then

@@ -10,9 +10,9 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	return {
-		description = ("Textline at %s"):format(minetest.pos_to_string(pos)),
+		description = ("Textline at %s"):format(core.pos_to_string(pos)),
 		content = meta:get("text"),
 	}
 end

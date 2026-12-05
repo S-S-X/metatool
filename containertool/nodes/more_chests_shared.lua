@@ -13,7 +13,7 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	return {
 		description = description(meta, node, pos),
 		shared_with = meta:get("shared"),
@@ -21,7 +21,7 @@ function definition:copy(node, pos, player)
 end
 
 function definition:paste(node, pos, player, data)
-	local nodedef = minetest.registered_nodes[node.name]
+	local nodedef = core.registered_nodes[node.name]
 	nodedef.on_receive_fields(pos, "", {shared=data.shared_with}, player)
 end
 

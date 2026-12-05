@@ -47,7 +47,7 @@ local definition = {
 	copy = function(self, node, pos, player)
 		-- Get some metadata from injector node and store it within
 		-- tool memory and also set new nice description for tool.
-		local meta = minetest.get_meta(pos)
+		local meta = core.get_meta(pos)
 		return {
 			description = "This wand has some injector data",
 			myvalue = meta:get_string("owner")
@@ -55,7 +55,7 @@ local definition = {
 	end,
 	paste = function(self, node, pos, player, data)
 		-- Restore SCI metatdata from tool memory
-		local meta = minetest.get_meta(pos)
+		local meta = core.get_meta(pos)
 		meta:set_string("owner", data.myvalue)
 	end,
 }
@@ -92,7 +92,7 @@ Example definition:
 ```lua
 	on_read_node = function(tooldef, player, pointed_thing, node, pos, nodedef)
 		local data, group = tooldef:copy(node, pos, player)
-		local description = type(data) == 'table' and data.description or ('Data from ' .. minetest.pos_to_string(pos))
+		local description = type(data) == 'table' and data.description or ('Data from ' .. core.pos_to_string(pos))
 		return data, group, description
 	end,
 ```

@@ -1,10 +1,10 @@
 
-minetest.register_node(":default:dirt", {})
-minetest.register_node(":pipeworks:teleport_tube_1", {})
+core.register_node(":default:dirt", {})
+core.register_node(":pipeworks:teleport_tube_1", {})
 
 -- Hash function for pipeworks teleport tube
 local function hash(pos)
-	return string.format("%.30g", minetest.hash_node_position(pos))
+	return string.format("%.30g", core.hash_node_position(pos))
 end
 
 local tubedb = {}
@@ -22,7 +22,7 @@ pipeworks = {
 
 local function add_tp_tube(pos, channel, receive)
 	world.set_node(pos, "pipeworks:teleport_tube_1")
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	meta:set_string("channel", channel)
 	meta:set_int("can_receive", receive and 1 or 0)
 	tubedb[hash(pos)] = {

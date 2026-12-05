@@ -69,13 +69,13 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local content = meta:get_string("code")
 	local title, author = parse_comments(content)
-	local nicename = minetest.registered_nodes[node.name].description or node.name
+	local nicename = core.registered_nodes[node.name].description or node.name
 	local description = title
 		and ("%s: %s"):format(nicename, title)
-		or ("%s at %s"):format(nicename, minetest.pos_to_string(pos))
+		or ("%s at %s"):format(nicename, core.pos_to_string(pos))
 	return {
 		description = description,
 		content = content,
@@ -96,7 +96,7 @@ function definition:paste(node, pos, player, data)
 		program = 1,
 		code = content,
 	}
-	local nodedef = minetest.registered_nodes[node.name]
+	local nodedef = core.registered_nodes[node.name]
 	nodedef.on_receive_fields(pos, "", fields, player)
 end
 

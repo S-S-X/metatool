@@ -28,18 +28,18 @@ function definition:before_write(pos, player)
 end
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local name = player:get_player_name()
 	-- change ownership and mark as shared node
 	ns.mark_shared(meta)
 	meta:set_string("owner", name)
 	return {
-		description = string.format("Claimed ownership of %s at %s", node.name, minetest.pos_to_string(pos))
+		description = string.format("Claimed ownership of %s at %s", node.name, core.pos_to_string(pos))
 	}
 end
 
 function definition:paste(node, pos, player, data)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	-- change ownership and mark as shared node
 	ns.mark_shared(meta)
 	meta:set_string("owner", ns.shared_account)

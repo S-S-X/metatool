@@ -23,17 +23,17 @@ local definition = {
 }
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
-	local data = minetest.deserialize(meta:get_string("data"))
+	local meta = core.get_meta(pos)
+	local data = core.deserialize(meta:get_string("data"))
 	local content = {}
 	if type(data) == "table" then
 		for _,field in ipairs(data) do
 			add_field(content, field)
 		end
 	end
-	local nicename = minetest.registered_nodes[node.name].description or node.name
+	local nicename = core.registered_nodes[node.name].description or node.name
 	return {
-		description = ("%s at %s"):format(nicename, minetest.pos_to_string(pos)),
+		description = ("%s at %s"):format(nicename, core.pos_to_string(pos)),
 		content = table.concat(content, "\n"),
 		source = meta:get("owner"),
 	}

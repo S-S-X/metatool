@@ -21,7 +21,7 @@ local allow_metadata_inventory_put = {}
 --local allow_metadata_inventory_take = {}
 local on_receive_fields = {}
 
-for nodename, nodedef in pairs(minetest.registered_nodes) do
+for nodename, nodedef in pairs(core.registered_nodes) do
 	if nodedef.groups and nodedef.groups.technic_machine then
 		if nodedef.allow_metadata_inventory_put and nodedef.allow_metadata_inventory_take then
 			print("Possibly upgradeable technic machine: ", nodename)
@@ -49,17 +49,17 @@ local definition = {
 
 function definition:before_write(pos, player)
 	-- Check both owner and protection for registered machines
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local owner = meta:get("owner")
 	local owner_check = owner == nil or owner == player:get_player_name()
 	if not owner_check then
-		minetest.record_protection_violation(pos, player:get_player_name())
+		core.record_protection_violation(pos, player:get_player_name())
 	end
 	return owner_check and metatool.before_write(self, pos, player)
 end
 
 function definition:copy(node, pos, player)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 
 	-- Read common data like owner, splitstacks, channel etc.
 	local data = get_common_attributes(meta, node, pos, player)
@@ -88,7 +88,7 @@ function definition:copy(node, pos, player)
 end
 
 function definition:paste(node, pos, player, data)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 
 	-- Set common metadata values
 	set_key_lock_secret(meta, data, node)

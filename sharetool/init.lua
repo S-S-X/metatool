@@ -3,7 +3,7 @@
 --
 
 local S = metatool.S
-local modpath = minetest.get_modpath('sharetool')
+local modpath = core.get_modpath('sharetool')
 
 local recipe = nil
 --[[
@@ -29,7 +29,7 @@ local sharetool = {
 
 local function send_confirmation_message(player, targetname, nodename, result)
 	local success = type(result) ~= 'table' or result.success or result.success == nil
-	minetest.chat_send_player(player:get_player_name(),
+	core.chat_send_player(player:get_player_name(),
 		(type(result) == 'table' and result.description)
 		or (success
 			and S('Node %s ownership changed to %s', nodename, targetname)
@@ -63,17 +63,17 @@ tool:ns({
 	shared_account = metatool.settings('sharetool', 'shared_account'),
 	player_exists = function(player)
 		player = type(player) == "userdata" and player:get_player_name() or player
-		return type(player) == "string" and minetest.get_auth_handler().get_auth(player) ~= nil
+		return type(player) == "string" and core.get_auth_handler().get_auth(player) ~= nil
 	end,
 	set_area_owner = function(self, id, owner, player)
 		--luacheck: globals areas
 		if not self.player_exists(owner) then
-			minetest.chat_send_player(player:get_player_name(), S('Player %s not found.', owner))
+			core.chat_send_player(player:get_player_name(), S('Player %s not found.', owner))
 			return false
 		end
 		id = tonumber(id)
 		if id == nil or not areas.areas[id] then
-			minetest.chat_send_player(player:get_player_name(), id == nil
+			core.chat_send_player(player:get_player_name(), id == nil
 				and S('Invalid area id.')
 				or S('Area %d not found from database.', id)
 			)
@@ -89,7 +89,7 @@ tool:ns({
 	can_bypass = function(self, pos, player, owner_key)
 		-- Allow bypass protection if owner is shared or tool user
 		local name = player:get_player_name()
-		local meta = minetest.get_meta(pos)
+		local meta = core.get_meta(pos)
 		local owner = meta:get_string(owner_key)
 		local shared = meta:get_int('sharetool_shared_node')
 		local allowed = name == owner or owner == self.shared_account or shared == 1
@@ -99,7 +99,7 @@ tool:ns({
 		--luacheck: globals travelnet
 		owner = owner or self.shared_account
 		local name = player:get_player_name()
-		local meta = minetest.get_meta(pos)
+		local meta = core.get_meta(pos)
 		local current_owner = meta:get_string('owner')
 		if owner == current_owner then
 			-- Nothing to do, current_owner is same as new owner
@@ -114,16 +114,16 @@ tool:ns({
 			new_owner_travelnets[network] = {}
 		end
 		if #new_owner_travelnets[network] >= travelnet.MAX_STATIONS_PER_NETWORK then
-			minetest.chat_send_player(name, S('Too many travelnets attached to network %s owned by %s.', network, owner))
+			core.chat_send_player(name, S('Too many travelnets attached to network %s owned by %s.', network, owner))
 			return false
 		end
 		for stname,stdata in pairs(new_owner_travelnets[network]) do
 			if stname == station then
 				if stdata.pos.x ~= pos.x or stdata.pos.y ~= pos.y or stdata.pos.z ~= pos.z then
 					-- Station already exists on network and is at different location
-					minetest.chat_send_player(name, S(
+					core.chat_send_player(name, S(
 						'Travelnet network %s owned by %s already has station %s at %s.',
-						network, owner, station, minetest.pos_to_string(stdata.pos)
+						network, owner, station, core.pos_to_string(stdata.pos)
 					))
 					return false
 				end
